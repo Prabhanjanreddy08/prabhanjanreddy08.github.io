@@ -67,17 +67,12 @@
     { text: "products." },
   ];
 
-  // V2 Choreography:
-  // 1) 24 multiplayer cursors draw UI & portrait wireframes progressively.
-  // 2) 400 miniature cursors swarm together to assemble Prabhanjan's portrait.
-  // 3) Interactive mouse pointer ripples/gathers nearby cursors smoothly.
+  // Background Hero Canvas (behind portrait at z-[5]):
+  // 1) 24 outer wireframe-drawing cursors stay on the side panels/frame (never over the portrait).
+  // 2) DreamGroup-style stipple particles drift in the background and gather toward the mouse.
   function initV2CursorStage() {
     const canvas = document.getElementById("particle-canvas");
     const hero = document.getElementById("home");
-    const statusText = document.getElementById("v2-status-text");
-    const replayBtn = document.getElementById("v2-replay-btn");
-    const modeBtn = document.getElementById("v2-mode-btn");
-    const heroImg = document.getElementById("hero-portrait-img");
     if (!canvas || !hero) return;
 
     const ctx = canvas.getContext("2d");
@@ -87,15 +82,14 @@
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let wireframeAgents = [];
-    let portraitCursors = [];
+    let particles = [];
     let startTime = performance.now();
-    let photoMode = false;
 
     const mouse = {
       x: 0,
       y: 0,
       active: false,
-      radius: 170,
+      radius: 260,
     };
 
     function drawCursorArrow(x, y, angle, scale, fillStyle, strokeStyle) {
@@ -122,48 +116,43 @@
       ctx.restore();
     }
 
-    // Build 24 wireframe paths scaled to hero dimensions
+    // Build 24 wireframe paths strictly on the outer margins/panels away from the center portrait
     function buildWireframes() {
       const cx = width * 0.5;
-      const pw = Math.min(width * 0.56, 390);
-      const ph = pw * (1024 / 858);
-      const px = cx - pw * 0.5;
-      const py = Math.max(height * 0.19, height - ph * 1.02);
-
-      const leftW = Math.max(120, px - width * 0.08);
-      const rightX = px + pw + width * 0.04;
-      const rightW = Math.max(120, width - rightX - width * 0.05);
+      const portraitHalf = Math.min(width * 0.28, 225);
+      const leftEnd = Math.max(80, cx - portraitHalf - 28);
+      const rightStart = Math.min(width - 80, cx + portraitHalf + 28);
+      const leftW = Math.max(60, leftEnd - width * 0.04);
+      const rightW = Math.max(60, width * 0.96 - rightStart);
 
       const defs = [
-        // 1-4: Central curved portrait wireframe frame & arch
-        { pts: [[px, py + ph], [px, py + ph * 0.38]], color: "rgba(204,255,0,0.34)", tag: "ui_01" },
-        { pts: [[px + pw, py + ph], [px + pw, py + ph * 0.38]], color: "rgba(204,255,0,0.34)" },
-        { pts: [[px, py + ph * 0.38], [px + pw * 0.15, py + ph * 0.12], [cx, py], [px + pw * 0.85, py + ph * 0.12], [px + pw, py + ph * 0.38]], color: "rgba(204,255,0,0.38)", tag: "arch_03" },
-        { pts: [[px - 18, py + ph * 0.52], [px + pw + 18, py + ph * 0.52]], color: "rgba(255,255,255,0.14)" },
-        // 5-8: Vertical axis & facial proportion guides
-        { pts: [[cx, py - 24], [cx, py + ph + 12]], color: "rgba(255,255,255,0.12)" },
-        { pts: [[cx - pw * 0.28, py + ph * 0.36], [cx + pw * 0.28, py + ph * 0.36]], color: "rgba(204,255,0,0.22)", tag: "ml_06" },
-        { pts: [[cx - pw * 0.24, py + ph * 0.2], [cx + pw * 0.24, py + ph * 0.2], [cx + pw * 0.24, py + ph * 0.62], [cx - pw * 0.24, py + ph * 0.62], [cx - pw * 0.24, py + ph * 0.2]], color: "rgba(255,255,255,0.14)" },
-        { pts: [[width * 0.05, height * 0.14], [width * 0.95, height * 0.14]], color: "rgba(255,255,255,0.12)" },
-        // 9-14: Left-side analytics card & chart wireframes
-        { pts: [[width * 0.05, height * 0.36], [width * 0.05 + leftW * 0.72, height * 0.36], [width * 0.05 + leftW * 0.72, height * 0.58], [width * 0.05, height * 0.58], [width * 0.05, height * 0.36]], color: "rgba(255,255,255,0.16)" },
-        { pts: [[width * 0.07, height * 0.42], [width * 0.07 + leftW * 0.55, height * 0.42]], color: "rgba(204,255,0,0.28)" },
-        { pts: [[width * 0.07, height * 0.54], [width * 0.07 + leftW * 0.16, height * 0.48], [width * 0.07 + leftW * 0.34, height * 0.51], [width * 0.07 + leftW * 0.56, height * 0.44]], color: "rgba(204,255,0,0.42)", tag: "data_11" },
-        { pts: [[width * 0.05, height * 0.64], [width * 0.05 + leftW * 0.58, height * 0.64], [width * 0.05 + leftW * 0.58, height * 0.78], [width * 0.05, height * 0.78], [width * 0.05, height * 0.64]], color: "rgba(255,255,255,0.14)", tag: "rag_12" },
-        { pts: [[width * 0.07, height * 0.69], [width * 0.07 + leftW * 0.42, height * 0.69]], color: "rgba(255,255,255,0.18)" },
-        { pts: [[width * 0.07, height * 0.74], [width * 0.07 + leftW * 0.32, height * 0.74]], color: "rgba(204,255,0,0.25)" },
-        // 15-20: Right-side pipeline & network wireframes
-        { pts: [[rightX, height * 0.34], [rightX + rightW * 0.85, height * 0.34], [rightX + rightW * 0.85, height * 0.56], [rightX, height * 0.56], [rightX, height * 0.34]], color: "rgba(255,255,255,0.16)" },
-        { pts: [[rightX + 16, height * 0.41], [rightX + rightW * 0.42, height * 0.41], [rightX + rightW * 0.42, height * 0.5], [rightX + rightW * 0.72, height * 0.5]], color: "rgba(204,255,0,0.36)" },
-        { pts: [[rightX + 16, height * 0.49], [rightX + rightW * 0.72, height * 0.39]], color: "rgba(255,255,255,0.15)" },
-        { pts: [[rightX, height * 0.62], [rightX + rightW * 0.76, height * 0.62], [rightX + rightW * 0.76, height * 0.77], [rightX, height * 0.77], [rightX, height * 0.62]], color: "rgba(255,255,255,0.14)", tag: "viz_18" },
-        { pts: [[rightX + 14, height * 0.72], [rightX + 14, height * 0.66]], color: "rgba(204,255,0,0.38)" },
-        { pts: [[rightX + 34, height * 0.72], [rightX + 34, height * 0.64]], color: "rgba(204,255,0,0.38)" },
-        // 21-24: Outer frame corner registration brackets
-        { pts: [[width * 0.03, height * 0.18], [width * 0.03, height * 0.1], [width * 0.09, height * 0.1]], color: "rgba(204,255,0,0.35)" },
-        { pts: [[width * 0.97, height * 0.18], [width * 0.97, height * 0.1], [width * 0.91, height * 0.1]], color: "rgba(204,255,0,0.35)" },
-        { pts: [[width * 0.03, height * 0.82], [width * 0.03, height * 0.9], [width * 0.09, height * 0.9]], color: "rgba(255,255,255,0.18)" },
-        { pts: [[width * 0.97, height * 0.82], [width * 0.97, height * 0.9], [width * 0.91, height * 0.9]], color: "rgba(255,255,255,0.18)", tag: "ai_24" },
+        // 1-8: Left outer wireframe cards & chart lines
+        { pts: [[width * 0.04, height * 0.34], [width * 0.04 + leftW * 0.85, height * 0.34], [width * 0.04 + leftW * 0.85, height * 0.54], [width * 0.04, height * 0.54], [width * 0.04, height * 0.34]], color: "rgba(255,255,255,0.14)", tag: "ui_01" },
+        { pts: [[width * 0.06, height * 0.4], [width * 0.06 + leftW * 0.65, height * 0.4]], color: "rgba(204,255,0,0.28)" },
+        { pts: [[width * 0.06, height * 0.5], [width * 0.06 + leftW * 0.2, height * 0.44], [width * 0.06 + leftW * 0.42, height * 0.48], [width * 0.06 + leftW * 0.66, height * 0.41]], color: "rgba(204,255,0,0.38)", tag: "data_03" },
+        { pts: [[width * 0.04, height * 0.59], [width * 0.04 + leftW * 0.72, height * 0.59], [width * 0.04 + leftW * 0.72, height * 0.74], [width * 0.04, height * 0.74], [width * 0.04, height * 0.59]], color: "rgba(255,255,255,0.12)" },
+        { pts: [[width * 0.06, height * 0.64], [width * 0.06 + leftW * 0.5, height * 0.64]], color: "rgba(255,255,255,0.16)" },
+        { pts: [[width * 0.06, height * 0.69], [width * 0.06 + leftW * 0.38, height * 0.69]], color: "rgba(204,255,0,0.24)", tag: "ml_06" },
+        { pts: [[width * 0.04, height * 0.2], [width * 0.04 + leftW * 0.6, height * 0.2]], color: "rgba(255,255,255,0.1)" },
+        { pts: [[width * 0.04, height * 0.25], [width * 0.04 + leftW * 0.45, height * 0.25]], color: "rgba(204,255,0,0.22)" },
+        // 9-16: Right outer wireframe cards & pipeline nodes
+        { pts: [[rightStart, height * 0.34], [rightStart + rightW * 0.85, height * 0.34], [rightStart + rightW * 0.85, height * 0.54], [rightStart, height * 0.54], [rightStart, height * 0.34]], color: "rgba(255,255,255,0.14)" },
+        { pts: [[rightStart + 14, height * 0.41], [rightStart + rightW * 0.42, height * 0.41], [rightStart + rightW * 0.42, height * 0.49], [rightStart + rightW * 0.72, height * 0.49]], color: "rgba(204,255,0,0.34)", tag: "rag_10" },
+        { pts: [[rightStart + 14, height * 0.48], [rightStart + rightW * 0.72, height * 0.39]], color: "rgba(255,255,255,0.14)" },
+        { pts: [[rightStart, height * 0.59], [rightStart + rightW * 0.78, height * 0.59], [rightStart + rightW * 0.78, height * 0.74], [rightStart, height * 0.74], [rightStart, height * 0.59]], color: "rgba(255,255,255,0.12)", tag: "viz_12" },
+        { pts: [[rightStart + 16, height * 0.7], [rightStart + 16, height * 0.64]], color: "rgba(204,255,0,0.36)" },
+        { pts: [[rightStart + 34, height * 0.7], [rightStart + 34, height * 0.62]], color: "rgba(204,255,0,0.36)" },
+        { pts: [[rightStart + 52, height * 0.7], [rightStart + 52, height * 0.65]], color: "rgba(204,255,0,0.36)" },
+        { pts: [[rightStart, height * 0.22], [rightStart + rightW * 0.65, height * 0.22]], color: "rgba(255,255,255,0.12)" },
+        // 17-24: Outer corner registration brackets & top/side guides
+        { pts: [[width * 0.03, height * 0.18], [width * 0.03, height * 0.1], [width * 0.09, height * 0.1]], color: "rgba(204,255,0,0.3)" },
+        { pts: [[width * 0.97, height * 0.18], [width * 0.97, height * 0.1], [width * 0.91, height * 0.1]], color: "rgba(204,255,0,0.3)" },
+        { pts: [[width * 0.03, height * 0.8], [width * 0.03, height * 0.88], [width * 0.09, height * 0.88]], color: "rgba(255,255,255,0.16)" },
+        { pts: [[width * 0.97, height * 0.8], [width * 0.97, height * 0.88], [width * 0.91, height * 0.88]], color: "rgba(255,255,255,0.16)", tag: "ai_20" },
+        { pts: [[width * 0.05, height * 0.14], [width * 0.25, height * 0.14]], color: "rgba(255,255,255,0.1)" },
+        { pts: [[width * 0.75, height * 0.14], [width * 0.95, height * 0.14]], color: "rgba(255,255,255,0.1)" },
+        { pts: [[width * 0.02, height * 0.3], [width * 0.02, height * 0.7]], color: "rgba(204,255,0,0.18)" },
+        { pts: [[width * 0.98, height * 0.3], [width * 0.98, height * 0.7]], color: "rgba(204,255,0,0.18)" },
       ];
 
       wireframeAgents = defs.map((d, idx) => ({
@@ -174,60 +163,34 @@
         delay: (idx % 6) * 0.14,
         duration: 1.45 + (idx % 5) * 0.18,
         progress: 0,
-        x: d.pts[0][0],
-        y: d.pts[0][1],
       }));
     }
 
-    // Build 400 portrait cursors mapped to sampled coordinates
-    function buildPortraitCursors() {
-      const rawPoints = Array.isArray(window.PORTRAIT_POINTS_400)
-        ? window.PORTRAIT_POINTS_400
-        : [];
-      const cx = width * 0.5;
-      const pw = Math.min(width * 0.62, 420);
-      const ph = pw * (1024 / 858);
-      const originX = cx - pw * 0.5;
-      const originY = Math.max(height * 0.17, height - ph * 1.01);
-
-      portraitCursors = rawPoints.map((pt, i) => {
-        const tx = originX + pt[0] * pw;
-        const ty = originY + pt[1] * ph;
-        const lum = pt[2] || 0.7;
-
-        // Scatter from outer perimeter and hero space
-        const edgeAngle = (i / Math.max(1, rawPoints.length)) * Math.PI * 2 + Math.random() * 0.4;
-        const dist = Math.max(width, height) * (0.35 + Math.random() * 0.35);
-        const sx = cx + Math.cos(edgeAngle) * dist;
-        const sy = height * 0.5 + Math.sin(edgeAngle) * dist;
-
-        const isLime = lum > 0.85 || i % 9 === 0;
-        return {
-          sx,
-          sy,
-          x: sx,
-          y: sy,
-          px: sx,
-          py: sy,
-          tx,
-          ty,
+    // Build DreamGroup-style stipple particles (never drawn over portrait because canvas is z-[5])
+    function createParticles() {
+      const count = width < 768 ? 190 : 360;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        const hx = Math.random() * width;
+        const hy = Math.random() * height;
+        const isAccent = Math.random() < 0.15;
+        particles.push({
+          hx,
+          hy,
+          x: hx,
+          y: hy,
+          px: hx,
+          py: hy,
           vx: 0,
           vy: 0,
-          lum,
-          isLime,
-          delay: 0.95 + (i % 40) * 0.032 + Math.random() * 0.35,
-          scale: 0.48 + lum * 0.34,
-          phase: Math.random() * Math.PI * 2,
-        };
-      });
-    }
-
-    function replayChoreography() {
-      startTime = performance.now();
-      buildWireframes();
-      buildPortraitCursors();
-      if (statusText) {
-        statusText.textContent = "V2 • 24 Cursors Drawing Wireframes...";
+          size: Math.random() * 1.55 + 0.65,
+          alpha: Math.random() * 0.55 + 0.2,
+          color: isAccent ? "204, 255, 0" : "235, 240, 255",
+          driftAngle: Math.random() * Math.PI * 2,
+          driftSpeed: Math.random() * 0.008 + 0.003,
+          orbitDir: Math.random() < 0.5 ? 1 : -1,
+          clusterRadius: 18 + Math.random() * 90,
+        });
       }
     }
 
@@ -274,7 +237,9 @@
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      replayChoreography();
+      startTime = performance.now();
+      buildWireframes();
+      createParticles();
     }
 
     function updatePointer(clientX, clientY) {
@@ -304,159 +269,125 @@
       mouse.active = false;
     });
 
-    if (replayBtn) {
-      replayBtn.addEventListener("click", replayChoreography);
-    }
-
-    if (modeBtn && heroImg) {
-      modeBtn.addEventListener("click", () => {
-        photoMode = !photoMode;
-        heroImg.classList.toggle("opacity-25", !photoMode);
-        heroImg.classList.toggle("opacity-100", photoMode);
-        modeBtn.textContent = photoMode ? "400 Cursors" : "Studio Photo";
-      });
-    }
-
     function animate(now) {
       const elapsed = (now - startTime) / 1000;
       ctx.clearRect(0, 0, width, height);
 
-      if (statusText) {
-        if (elapsed < 1.2) {
-          statusText.textContent = "V2 • 24 Cursors Drawing Wireframes...";
-        } else if (elapsed < 3.4) {
-          statusText.textContent = "V2 • 400 Cursors Assembling Portrait...";
-        } else {
-          statusText.textContent = "V2 • 24 Wireframe + 400 Portrait Cursors";
-        }
-      }
-
-      // 1) Draw 24 wireframe strokes & 24 active wireframe cursors
-      for (let i = 0; i < wireframeAgents.length; i++) {
-        const w = wireframeAgents[i];
-        const rawT = (elapsed - w.delay) / w.duration;
-        w.progress = Math.max(0, Math.min(1, rawT));
-        const res = samplePolyline(w.pts, w.progress);
-
-        // Draw progressive wireframe stroke
-        if (res.drawn.length >= 2) {
-          ctx.beginPath();
-          ctx.moveTo(res.drawn[0][0], res.drawn[0][1]);
-          for (let j = 1; j < res.drawn.length; j++) {
-            ctx.lineTo(res.drawn[j][0], res.drawn[j][1]);
-          }
-          ctx.strokeStyle = w.color;
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-
-          // Small corner anchor square
-          ctx.fillStyle = w.isLime ? "rgba(204,255,0,0.65)" : "rgba(255,255,255,0.4)";
-          ctx.fillRect(res.drawn[0][0] - 2, res.drawn[0][1] - 2, 4, 4);
-        }
-
-        // Subtle idle drift once wireframe finishes drawing
-        const idleX = w.progress >= 1 ? Math.sin(elapsed * 1.4 + i) * 6 : 0;
-        const idleY = w.progress >= 1 ? Math.cos(elapsed * 1.1 + i) * 6 : 0;
-        const cxPos = res.x + idleX;
-        const cyPos = res.y + idleY;
-
-        drawCursorArrow(
-          cxPos,
-          cyPos,
-          -0.35,
-          0.95,
-          w.isLime ? "#ccff00" : "#ffffff",
-          "#050505"
-        );
-
-        if (w.tag && width >= 768) {
-          ctx.font = "600 9px Inter, sans-serif";
-          const padX = 6;
-          const tw = ctx.measureText(w.tag).width + padX * 2;
-          ctx.fillStyle = w.isLime ? "rgba(204,255,0,0.9)" : "rgba(255,255,255,0.14)";
-          ctx.beginPath();
-          ctx.roundRect(cxPos + 11, cyPos + 10, tw, 15, 6);
-          ctx.fill();
-          ctx.fillStyle = w.isLime ? "#000000" : "#e5e7eb";
-          ctx.fillText(w.tag, cxPos + 11 + padX, cyPos + 20.5);
-        }
-      }
-
       // Subtle mouse spotlight aura
       if (mouse.active) {
-        const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 170);
-        aura.addColorStop(0, "rgba(204, 255, 0, 0.09)");
+        const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 180);
+        aura.addColorStop(0, "rgba(204, 255, 0, 0.08)");
         aura.addColorStop(0.55, "rgba(255, 255, 255, 0.025)");
         aura.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, 170, 0, Math.PI * 2);
+        ctx.arc(mouse.x, mouse.y, 180, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 2) Animate 400 cursors assembling into Prabhanjan's portrait
-      for (let i = 0; i < portraitCursors.length; i++) {
-        const c = portraitCursors[i];
-        c.px = c.x;
-        c.py = c.y;
+      // 1) DreamGroup-style background particles gathering toward mouse
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
 
-        const activeTime = elapsed - c.delay;
-        let goalX = c.sx;
-        let goalY = c.sy;
+        p.driftAngle += p.driftSpeed;
+        const targetHomeX = p.hx + Math.cos(p.driftAngle) * 14;
+        const targetHomeY = p.hy + Math.sin(p.driftAngle * 0.9) * 14;
 
-        if (activeTime > 0) {
-          const breatheX = Math.sin(elapsed * 1.6 + c.phase) * 1.1;
-          const breatheY = Math.cos(elapsed * 1.4 + c.phase) * 1.1;
-          goalX = c.tx + breatheX;
-          goalY = c.ty + breatheY;
-        }
-
-        // Spring toward target portrait coordinate
-        const stiffness = activeTime > 0 ? 0.075 : 0.015;
-        c.vx += (goalX - c.x) * stiffness;
-        c.vy += (goalY - c.y) * stiffness;
-
-        // Interactive mouse gathering / magnetic swirl around pointer
-        let nearMouse = false;
+        let gathered = false;
         if (mouse.active) {
-          const dx = mouse.x - c.x;
-          const dy = mouse.y - c.y;
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < mouse.radius && dist > 1) {
-            nearMouse = true;
-            const force = (1 - dist / mouse.radius) * 2.3;
-            const ang = Math.atan2(dy, dx);
-            // Gently pull & swirl nearby cursors toward cursor halo
-            c.vx += Math.cos(ang) * force * 0.9 - Math.sin(ang) * force * 0.7;
-            c.vy += Math.sin(ang) * force * 0.9 + Math.cos(ang) * force * 0.7;
+          if (dist < mouse.radius) {
+            gathered = true;
+            const strength = 1 - dist / mouse.radius;
+            const angle = Math.atan2(dy, dx);
+            const desiredX =
+              mouse.x - Math.cos(angle + p.orbitDir * 0.35) * p.clusterRadius * 0.45;
+            const desiredY =
+              mouse.y - Math.sin(angle + p.orbitDir * 0.35) * p.clusterRadius * 0.45;
+            p.vx += (desiredX - p.x) * (0.045 + strength * 0.055);
+            p.vy += (desiredY - p.y) * (0.045 + strength * 0.055);
+            p.vx += -Math.sin(angle) * p.orbitDir * strength * 0.9;
+            p.vy += Math.cos(angle) * p.orbitDir * strength * 0.9;
           }
         }
 
-        c.vx *= 0.8;
-        c.vy *= 0.8;
-        c.x += c.vx;
-        c.y += c.vy;
+        if (!gathered) {
+          p.vx += (targetHomeX - p.x) * 0.025;
+          p.vy += (targetHomeY - p.y) * 0.025;
+        }
 
-        const speed = Math.hypot(c.vx, c.vy);
-        if (speed > 1.8) {
-          ctx.strokeStyle = c.isLime
-            ? "rgba(204, 255, 0, 0.35)"
-            : "rgba(255, 255, 255, 0.22)";
-          ctx.lineWidth = 0.8;
+        p.vx *= 0.84;
+        p.vy *= 0.84;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const speed = Math.hypot(p.vx, p.vy);
+        const alpha = Math.min(1, p.alpha + (gathered ? 0.35 : 0) + speed * 0.04);
+
+        if (speed > 1.2) {
+          ctx.strokeStyle = `rgba(${p.color}, ${alpha * 0.55})`;
+          ctx.lineWidth = p.size * 0.85;
           ctx.beginPath();
-          ctx.moveTo(c.px, c.py);
-          ctx.lineTo(c.x, c.y);
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
           ctx.stroke();
         }
 
-        // Rotate cursor along motion while flying, settle cleanly once docked
-        const angle = speed > 0.75 ? Math.atan2(c.vy, c.vx) - Math.PI * 0.65 : -0.45;
-        const alpha = Math.min(1, 0.45 + c.lum * 0.55 + (nearMouse ? 0.25 : 0));
-        const fill = c.isLime
-          ? `rgba(204, 255, 0, ${alpha})`
-          : `rgba(244, 244, 245, ${alpha})`;
+        ctx.fillStyle = `rgba(${p.color}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-        drawCursorArrow(c.x, c.y, angle, c.scale, fill, "rgba(0,0,0,0.45)");
+      // 2) 24 outer wireframe cursors (skipped on narrow mobile so side margins stay clean)
+      if (width >= 768) {
+        for (let i = 0; i < wireframeAgents.length; i++) {
+          const w = wireframeAgents[i];
+          const rawT = (elapsed - w.delay) / w.duration;
+          w.progress = Math.max(0, Math.min(1, rawT));
+          const res = samplePolyline(w.pts, w.progress);
+
+          if (res.drawn.length >= 2) {
+            ctx.beginPath();
+            ctx.moveTo(res.drawn[0][0], res.drawn[0][1]);
+            for (let j = 1; j < res.drawn.length; j++) {
+              ctx.lineTo(res.drawn[j][0], res.drawn[j][1]);
+            }
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+
+          const idleX = w.progress >= 1 ? Math.sin(elapsed * 1.3 + i) * 5 : 0;
+          const idleY = w.progress >= 1 ? Math.cos(elapsed * 1.1 + i) * 5 : 0;
+          const cxPos = res.x + idleX;
+          const cyPos = res.y + idleY;
+
+          drawCursorArrow(
+            cxPos,
+            cyPos,
+            -0.35,
+            0.9,
+            w.isLime ? "#ccff00" : "#ffffff",
+            "#050505"
+          );
+
+          if (w.tag) {
+            ctx.font = "600 9px Inter, sans-serif";
+            const padX = 6;
+            const tw = ctx.measureText(w.tag).width + padX * 2;
+            ctx.fillStyle = w.isLime ? "rgba(204,255,0,0.9)" : "rgba(255,255,255,0.14)";
+            ctx.beginPath();
+            ctx.roundRect(cxPos + 11, cyPos + 10, tw, 15, 6);
+            ctx.fill();
+            ctx.fillStyle = w.isLime ? "#000000" : "#e5e7eb";
+            ctx.fillText(w.tag, cxPos + 11 + padX, cyPos + 20.5);
+          }
+        }
       }
 
       requestAnimationFrame(animate);
