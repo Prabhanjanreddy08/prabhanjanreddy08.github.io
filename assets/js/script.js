@@ -1,24 +1,24 @@
-// Portfolio interactions, GSAP animations, marquee skills, accordion, and contact form
+// Portfolio interactions, DreamGroup mouse-gathering particles, Fable mouse spotlight, GSAP & GitHub projects
 (function () {
   const FALLBACK_SKILLS = [
-    "DataAnalytics",
     "Python",
-    "MySQL",
     "SQL-DBMS",
-    "Machine learning",
-    "Numpy",
-    "Pandas",
+    "MySQL",
     "TensorFlow",
     "Scikit-Learn",
-    "postman",
-    "PowerBi",
+    "Pandas",
+    "NumPy",
+    "FastAPI",
+    "LangChain",
+    "OpenAI API",
+    "TypeScript",
+    "Next.js",
+    "Power BI",
     "Tableau",
-    "MS-365",
-    "Git VCS",
+    "R Programming",
+    "Docker",
     "GitHub",
-    "HTML5",
-    "CSS3",
-    "Java",
+    "WebRTC",
   ];
 
   const INTRO_WORDS = [
@@ -29,55 +29,247 @@
       className:
         "font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400",
     },
-    { text: "An" },
-    { text: "aspiring" },
-    { text: "Data" },
-    { text: "Analyst," },
-    { text: "Data" },
-    { text: "Scientist," },
+    { text: "A" },
+    { text: "Computer" },
+    { text: "Science" },
+    { text: "graduate" },
+    { text: "building" },
+    { text: "end-to-end" },
+    { text: "machine" },
+    { text: "learning" },
+    { text: "systems," },
+    { text: "RAG" },
+    { text: "agents," },
     { text: "and" },
-    { text: "Data" },
-    { text: "Engineer" },
-    { text: "who" },
-    { text: "loves" },
-    { text: "working" },
+    { text: "data" },
+    { text: "pipelines" },
     { text: "with" },
-    { text: "complex" },
-    { text: "datasets" },
-    { text: "to" },
-    { text: "uncover" },
-    { text: "hidden" },
-    { text: "patterns" },
-    { text: "and" },
-    { text: "build" },
-    { text: "data-driven" },
-    { text: "solutions" },
-    { text: "using" },
     { text: "Python,", className: "text-white font-medium" },
-    { text: "SQL,", className: "text-white font-medium" },
-    { text: "Power BI,", className: "text-white font-medium" },
-    { text: "and" },
-    { text: "Machine" },
-    { text: "Learning.", className: "text-white font-medium" },
-    { text: "Skilled" },
-    { text: "in" },
     { text: "TensorFlow,", className: "text-white font-medium" },
-    { text: "Scikit-Learn,", className: "text-white font-medium" },
-    { text: "Pandas,", className: "text-white font-medium" },
+    { text: "FastAPI,", className: "text-white font-medium" },
     { text: "and" },
-    { text: "Tableau,", className: "text-white font-medium" },
+    { text: "SQL.", className: "text-white font-medium" },
+    { text: "From" },
+    { text: "AutoML" },
+    { text: "analytics" },
+    { text: "platforms" },
+    { text: "to" },
+    { text: "peer-to-peer" },
+    { text: "web" },
+    { text: "tools," },
     { text: "I" },
     { text: "turn" },
-    { text: "raw" },
-    { text: "data" },
+    { text: "complex" },
+    { text: "ideas" },
     { text: "into" },
-    { text: "actionable" },
-    { text: "insights" },
-    { text: "and" },
-    { text: "scalable" },
-    { text: "analytics" },
+    { text: "fast," },
+    { text: "measurable" },
     { text: "products." },
   ];
+
+  // DreamGroup-style interactive stipple particle field:
+  // Particles drift gently across the hero and gather/swirl smoothly toward the mouse cursor.
+  function initGatheringParticles() {
+    const canvas = document.getElementById("particle-canvas");
+    const hero = document.getElementById("home");
+    if (!canvas || !hero) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let particles = [];
+
+    const mouse = {
+      x: 0,
+      y: 0,
+      active: false,
+      radius: 280,
+    };
+
+    function createParticles() {
+      const count = width < 768 ? 190 : 380;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        const hx = Math.random() * width;
+        const hy = Math.random() * height;
+        const isAccent = Math.random() < 0.14;
+        particles.push({
+          hx,
+          hy,
+          x: hx,
+          y: hy,
+          px: hx,
+          py: hy,
+          vx: 0,
+          vy: 0,
+          size: Math.random() * 1.6 + 0.65,
+          alpha: Math.random() * 0.55 + 0.2,
+          color: isAccent ? "204, 255, 0" : "235, 240, 255",
+          driftAngle: Math.random() * Math.PI * 2,
+          driftSpeed: Math.random() * 0.008 + 0.003,
+          orbitDir: Math.random() < 0.5 ? 1 : -1,
+          clusterRadius: 18 + Math.random() * 95,
+        });
+      }
+    }
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createParticles();
+    }
+
+    function updatePointer(clientX, clientY) {
+      const rect = hero.getBoundingClientRect();
+      mouse.x = clientX - rect.left;
+      mouse.y = clientY - rect.top;
+      mouse.active =
+        mouse.x >= 0 && mouse.x <= width && mouse.y >= 0 && mouse.y <= height;
+
+      // Update CSS glow position for Fable-style mouse reveal
+      hero.style.setProperty("--mx", `${mouse.x}px`);
+      hero.style.setProperty("--my", `${mouse.y}px`);
+    }
+
+    window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY), {
+      passive: true,
+    });
+    hero.addEventListener("mouseleave", () => {
+      mouse.active = false;
+    });
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("touchend", () => {
+      mouse.active = false;
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle mouse spotlight aura
+      if (mouse.active) {
+        const aura = ctx.createRadialGradient(
+          mouse.x,
+          mouse.y,
+          0,
+          mouse.x,
+          mouse.y,
+          190
+        );
+        aura.addColorStop(0, "rgba(204, 255, 0, 0.08)");
+        aura.addColorStop(0.5, "rgba(255, 255, 255, 0.03)");
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, 190, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
+
+        // Gentle organic drift around home anchor
+        p.driftAngle += p.driftSpeed;
+        const targetHomeX = p.hx + Math.cos(p.driftAngle) * 14;
+        const targetHomeY = p.hy + Math.sin(p.driftAngle * 0.9) * 14;
+
+        let gathered = false;
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < mouse.radius) {
+            gathered = true;
+            const strength = 1 - dist / mouse.radius;
+            const angle = Math.atan2(dy, dx);
+
+            // Target a tight swirling cluster ring near the cursor
+            const desiredX =
+              mouse.x - Math.cos(angle + p.orbitDir * 0.35) * p.clusterRadius * 0.45;
+            const desiredY =
+              mouse.y - Math.sin(angle + p.orbitDir * 0.35) * p.clusterRadius * 0.45;
+
+            p.vx += (desiredX - p.x) * (0.045 + strength * 0.055);
+            p.vy += (desiredY - p.y) * (0.045 + strength * 0.055);
+
+            // Subtle swirl tangential velocity
+            p.vx += -Math.sin(angle) * p.orbitDir * strength * 0.95;
+            p.vy += Math.cos(angle) * p.orbitDir * strength * 0.95;
+          }
+        }
+
+        if (!gathered) {
+          // Spring smoothly back to ambient field
+          p.vx += (targetHomeX - p.x) * 0.025;
+          p.vy += (targetHomeY - p.y) * 0.025;
+        }
+
+        p.vx *= 0.84;
+        p.vy *= 0.84;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const speed = Math.hypot(p.vx, p.vy);
+        const alpha = Math.min(1, p.alpha + (gathered ? 0.38 : 0) + speed * 0.04);
+
+        // Velocity streak trail when gathering rapidly (DreamGroup stipple feel)
+        if (speed > 1.2) {
+          ctx.strokeStyle = `rgba(${p.color}, ${alpha * 0.55})`;
+          ctx.lineWidth = p.size * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = `rgba(${p.color}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(animate);
+  }
+
+  // Fable-style mouse spotlight coordinates on cards
+  function initSpotlightCards() {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener(
+        "mousemove",
+        (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        },
+        { passive: true }
+      );
+    });
+  }
 
   // Build scrubbable Intro paragraph words
   function renderIntroParagraph() {
@@ -90,7 +282,7 @@
     ).join(" ");
   }
 
-  // Build 4-row infinite marquee from skills.json (with fallback for file:// viewing)
+  // Build 4-row infinite marquee
   async function initMarquee() {
     let skillNames = FALLBACK_SKILLS;
     try {
@@ -98,28 +290,25 @@
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
-          skillNames = data.map((s) => s.name);
+          const merged = new Set([...FALLBACK_SKILLS, ...data.map((s) => s.name)]);
+          skillNames = Array.from(merged);
         }
       }
     } catch (_) {
-      // Fall back silently when served from file:// without HTTP
+      // Fall back silently when opened via file://
     }
 
-    const row1 = skillNames.slice(0, 5);
-    const row2 = skillNames.slice(5, 9);
-    const row3 = skillNames.slice(9, 13);
-    const row4 = skillNames.slice(13);
-
+    const chunk = Math.ceil(skillNames.length / 4);
     const rows = [
-      { id: "marquee-row-1", items: row1.length ? row1 : FALLBACK_SKILLS.slice(0, 5), reverse: false },
-      { id: "marquee-row-2", items: row2.length ? row2 : FALLBACK_SKILLS.slice(5, 9), reverse: true },
-      { id: "marquee-row-3", items: row3.length ? row3 : FALLBACK_SKILLS.slice(9, 13), reverse: false },
-      { id: "marquee-row-4", items: row4.length ? row4 : FALLBACK_SKILLS.slice(13), reverse: true },
+      { id: "marquee-row-1", items: skillNames.slice(0, chunk), reverse: false },
+      { id: "marquee-row-2", items: skillNames.slice(chunk, chunk * 2), reverse: true },
+      { id: "marquee-row-3", items: skillNames.slice(chunk * 2, chunk * 3), reverse: false },
+      { id: "marquee-row-4", items: skillNames.slice(chunk * 3), reverse: true },
     ];
 
     rows.forEach(({ id, items, reverse }) => {
       const el = document.getElementById(id);
-      if (!el) return;
+      if (!el || items.length === 0) return;
       const repeated = [...items, ...items, ...items, ...items];
       el.className = `flex w-max ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`;
       el.innerHTML = repeated
@@ -165,7 +354,7 @@
       }
     });
 
-    const minDelay = new Promise((resolve) => setTimeout(resolve, 650));
+    const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
 
     Promise.all([imageReady, minDelay]).then(() => {
       let step = 0;
@@ -194,31 +383,31 @@
           tl.to(
             textWrap,
             {
-              top: isMobile ? "20%" : "36%",
-              duration: 1.25,
+              top: isMobile ? "22%" : "30%",
+              duration: 1.2,
               ease: "power3.inOut",
             },
-            "+=0.1"
+            "+=0.05"
           )
             .fromTo(
               [roleEl, ctaEl],
-              { y: 40, opacity: 0 },
-              { y: 0, opacity: 1, duration: 1.0, stagger: 0.18, ease: "power3.out" },
-              "-=0.8"
+              { y: 30, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.95, stagger: 0.15, ease: "power3.out" },
+              "-=0.75"
             )
             .fromTo(
               imgWrap,
-              { y: "85vh", opacity: 0 },
-              { y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
-              "-=1.0"
+              { y: "80vh", opacity: 0 },
+              { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" },
+              "-=0.95"
             );
         }
         step += 1 / 2;
-      }, 45);
+      }, 42);
     });
   }
 
-  // GSAP ScrollTrigger animations for headings and scrubbed intro bio
+  // GSAP ScrollTrigger animations
   function initScrollAnimations() {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
     gsap.registerPlugin(ScrollTrigger);
@@ -226,11 +415,11 @@
     document.querySelectorAll(".gsap-reveal-up").forEach((el) => {
       gsap.fromTo(
         el,
-        { y: 80, opacity: 0 },
+        { y: 70, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.95,
           ease: "power3.out",
           scrollTrigger: {
             trigger: el,
@@ -245,11 +434,11 @@
     if (serviceHeading) {
       gsap.fromTo(
         serviceHeading,
-        { y: -60, opacity: 0 },
+        { y: -50, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.1,
+          duration: 1.0,
           ease: "power3.out",
           scrollTrigger: {
             trigger: serviceHeading,
@@ -342,6 +531,27 @@
     });
   }
 
+  // GitHub repo category filtering
+  function initProjectFilters() {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".repo-card");
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter") || "all";
+        buttons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category") || "all";
+          const show = filter === "all" || cat === filter;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+  }
+
   // Contact form AJAX submission via FormSubmit
   function initContactForm() {
     const form = document.getElementById("contact-form");
@@ -415,8 +625,11 @@
     initMarquee();
     initNavigation();
     initAccordion();
+    initProjectFilters();
+    initSpotlightCards();
     initContactForm();
     initMisc();
+    initGatheringParticles();
     initScrollAnimations();
     initHeroPreloader();
   });

@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="keywords"
-      content="Chatla Prabhanjan Reddy, Prabhanjan, Data Analyst, Data Science, Data Engineer, Machine Learning, Python, SQL, Power BI, Portfolio"
+      content="Chatla Prabhanjan Reddy, Prabhanjan, Machine Learning Engineer, Data Scientist, Data Engineer, RAG, FastAPI, Python, Portfolio"
     />
     <meta
       name="description"
-      content="Portfolio of Chatla Prabhanjan Reddy — Aspiring Data Analyst, Data Scientist, and Data Engineer."
+      content="Portfolio of Chatla Prabhanjan Reddy — Machine Learning Engineer, Data Scientist, and Data Engineer."
     />
     <link
       id="favicon"
@@ -168,76 +168,86 @@
       <section
         id="home"
         class="relative min-h-screen flex items-end justify-center overflow-hidden"
-        style="background: radial-gradient(circle, #222222 0%, #000000 80%)"
+        style="background: radial-gradient(circle, #181818 0%, #000000 80%)"
       >
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
+        <!-- DreamGroup-style interactive mouse-gathering stipple particles -->
+        <canvas
+          id="particle-canvas"
+          class="absolute inset-0 w-full h-full z-[5] pointer-events-none"
+        ></canvas>
 
-        <!-- Center Scramble Title + Role + Contact Pill -->
+        <!-- Giant Display Title behind curved transparent-blended portrait -->
         <div
           id="hero-text-wrap"
-          class="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none select-none flex flex-col items-start w-max"
+          class="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none select-none flex flex-col items-center w-max"
         >
           <h1
             id="hero-title"
-            class="text-[15vw] md:text-[9.5rem] lg:text-[13.5rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl pr-2 md:pr-6 leading-none uppercase"
+            class="text-[14.5vw] md:text-[9.5rem] lg:text-[13rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-none uppercase"
           >
             PRABHANJAN
           </h1>
+        </div>
 
-          <p
-            id="hero-role"
-            class="absolute -bottom-9 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-6 text-white text-base md:text-2xl lg:text-4xl drop-shadow-md z-10 opacity-0 w-max"
-          >
-            <span class="font-bold">Data Analyst</span>
-            <span class="font-light italic text-gray-300 font-serif-italic">&amp; AI Developer</span>
-          </p>
-
-          <div
-            id="hero-cta"
-            class="absolute -bottom-24 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-auto md:right-12 flex items-center gap-2 md:gap-4 pointer-events-auto z-20 opacity-0 w-max"
-          >
-            <a
-              href="#contact"
-              aria-label="Scroll to contact"
-              class="group w-8 h-8 md:w-12 md:h-12 rounded-full border border-gray-400/30 flex items-center justify-center backdrop-blur-md bg-black/30 hover:bg-[#ccff00] hover:border-[#ccff00] transition-all duration-300 cursor-pointer"
-            >
-              <svg
-                class="w-3 h-3 md:w-4 md:h-4 text-gray-300 group-hover:text-black transition-transform duration-300 group-hover:rotate-45"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2.5"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M17 7L7 17M7 17H16M7 17V8"
-                />
-              </svg>
-            </a>
-            <a
-              href="#contact"
-              class="px-4 py-1.5 md:px-6 md:py-2.5 rounded-full border border-gray-400/30 flex items-center justify-center backdrop-blur-md bg-black/30 hover:bg-white/10 hover:border-gray-400/50 transition-all cursor-pointer"
-            >
-              <span class="text-gray-300 text-xs md:text-base italic font-light tracking-wider"
-                >Contact</span
-              >
-            </a>
+        <!-- Curved Hero Portrait (mix-blend-lighten removes dark studio box over PORTFOLIO) -->
+        <div
+          id="hero-image-wrap"
+          class="relative z-[15] text-center text-white flex flex-col items-center justify-end w-full pointer-events-none opacity-0"
+        >
+          <div class="hero-portrait-frame">
+            <img
+              id="hero-portrait-img"
+              src="./assets/images/hero-portrait.jpg"
+              alt="Chatla Prabhanjan Reddy studio portrait"
+              class="w-[80vw] max-w-sm md:max-w-md lg:max-w-[29rem] max-h-[68vh] object-contain object-bottom hero-portrait-mask drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+              draggable="false"
+            />
           </div>
         </div>
 
-        <!-- Hero Studio Portrait (Uploaded Image 2) -->
-        <div
-          id="hero-image-wrap"
-          class="relative z-10 text-center text-white flex flex-col items-center w-full pointer-events-none opacity-0"
+        <!-- Role Tag (bottom-left, always legible above portrait) -->
+        <p
+          id="hero-role"
+          class="absolute bottom-8 left-6 md:bottom-12 md:left-16 text-white text-sm sm:text-base md:text-xl lg:text-2xl z-20 opacity-0 px-4 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/10"
         >
-          <img
-            id="hero-portrait-img"
-            src="./assets/images/hero-portrait.jpg"
-            alt="Chatla Prabhanjan Reddy studio portrait"
-            class="w-[82vw] max-w-md md:max-w-lg max-h-[68vh] object-contain object-bottom hero-portrait-mask drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
-            draggable="false"
-          />
+          <span class="font-bold">ML &amp; Data Scientist</span>
+          <span class="font-light italic text-[#ccff00] font-serif-italic ml-1"
+            >&amp; AI Engineer</span
+          >
+        </p>
+
+        <!-- Contact Pill (bottom-right, always legible above portrait) -->
+        <div
+          id="hero-cta"
+          class="absolute bottom-8 right-6 md:bottom-12 md:right-16 flex items-center gap-2 md:gap-3 z-20 opacity-0"
+        >
+          <a
+            href="#contact"
+            aria-label="Scroll to contact"
+            class="group w-9 h-9 md:w-12 md:h-12 rounded-full border border-white/20 flex items-center justify-center backdrop-blur-md bg-black/55 hover:bg-[#ccff00] hover:border-[#ccff00] transition-all duration-300 cursor-pointer"
+          >
+            <svg
+              class="w-3.5 h-3.5 md:w-4 md:h-4 text-gray-300 group-hover:text-black transition-transform duration-300 group-hover:rotate-45"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 7L7 17M7 17H16M7 17V8"
+              />
+            </svg>
+          </a>
+          <a
+            href="#contact"
+            class="px-5 py-2 md:px-6 md:py-2.5 rounded-full border border-white/20 flex items-center justify-center backdrop-blur-md bg-black/55 hover:bg-white/10 hover:border-white/40 transition-all cursor-pointer"
+          >
+            <span class="text-gray-200 text-xs md:text-base italic font-light tracking-wider"
+              >Contact</span
+            >
+          </a>
         </div>
       </section>
 
@@ -259,7 +269,7 @@
               <img
                 src="./assets/images/about-stipple.jpg"
                 alt="Chatla Prabhanjan Reddy stipple artwork portrait"
-                class="w-64 md:w-80 lg:w-96 object-contain stipple-mask drop-shadow-2xl"
+                class="w-64 md:w-80 lg:w-96 object-contain stipple-mask drop-shadow-2xl rounded-[3rem]"
                 draggable="false"
               />
             </div>
@@ -273,14 +283,16 @@
               </h2>
 
               <div
-                class="relative bg-white/5 backdrop-blur-md p-6 md:p-10 rounded-3xl border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.25)] hover:bg-white/[0.07] transition-colors duration-300 text-center lg:text-left"
+                class="spotlight-card relative bg-white/5 backdrop-blur-md p-6 md:p-10 rounded-3xl border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.25)] hover:bg-white/[0.07] transition-colors duration-300 text-center lg:text-left"
               >
                 <p
                   id="intro-paragraph"
-                  class="text-gray-300 text-base md:text-lg lg:text-xl leading-relaxed font-light"
+                  class="relative z-10 text-gray-300 text-base md:text-lg lg:text-xl leading-relaxed font-light"
                 ></p>
 
-                <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <div
+                  class="relative z-10 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4"
+                >
                   <a
                     href="./assets/Certificates/Prabhanjan Reddy.pdf"
                     target="_blank"
@@ -363,7 +375,7 @@
                       <h3
                         class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
                       >
-                        DATA ANALYTICS &amp; BI
+                        MACHINE LEARNING &amp; RAG AI
                       </h3>
                     </div>
                     <div class="service-panel w-full">
@@ -375,19 +387,19 @@
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Exploratory data analysis &amp; KPI storytelling</span>
+                            <span>RAG pipelines with OpenAI, Anthropic, Sentence Transformers &amp; pgvector</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Interactive Power BI, Tableau &amp; Streamlit dashboards</span>
+                            <span>AutoML, clustering, classification &amp; SHAP/LIME explainability</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>SQL querying, data cleaning &amp; statistical reporting</span>
+                            <span>Deep learning &amp; forecasting with TensorFlow, Keras &amp; Scikit-Learn</span>
                           </li>
                         </ul>
                       </div>
@@ -418,8 +430,8 @@
                     <p
                       class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
                     >
-                      I transform messy, complex datasets into clear business insights and
-                      interactive dashboards that guide decision-making.
+                      I architect production-ready ML systems, RAG agents, and automated analytics
+                      platforms backed by rigorous model evaluation.
                     </p>
                     <a
                       href="#project"
@@ -468,7 +480,7 @@
                       <h3
                         class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
                       >
-                        MACHINE LEARNING &amp; AI
+                        DATA ANALYTICS &amp; BI
                       </h3>
                     </div>
                     <div class="service-panel w-full">
@@ -480,19 +492,19 @@
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Predictive modeling with Scikit-Learn &amp; TensorFlow</span>
+                            <span>Exploratory data analysis in Python (Pandas/NumPy) &amp; R (tidyverse/ggplot2)</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Time-series forecasting &amp; A/B engagement optimization</span>
+                            <span>Interactive Power BI, Tableau, Plotly &amp; Streamlit dashboards</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Feature engineering, model evaluation &amp; deployment</span>
+                            <span>Statistical validation, regression modeling &amp; hypothesis testing</span>
                           </li>
                         </ul>
                       </div>
@@ -522,8 +534,8 @@
                     <p
                       class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
                     >
-                      I design, train, and deploy machine learning models for classification,
-                      forecasting, and real-time intelligent web apps.
+                      I transform messy datasets into clear business insights, investor dashboards,
+                      and automated analytical pipelines.
                     </p>
                   </div>
                 </div>
@@ -564,7 +576,7 @@
                       <h3
                         class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
                       >
-                        PYTHON &amp; SQL ENGINEERING
+                        DATA &amp; API ENGINEERING
                       </h3>
                     </div>
                     <div class="service-panel w-full">
@@ -576,19 +588,19 @@
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Python pipelines with NumPy &amp; Pandas</span>
+                            <span>High-speed FastAPI &amp; Flask REST backends for ML inference</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Relational schema design &amp; MySQL / SQL-DBMS optimization</span>
+                            <span>ETL pipelines, PostgreSQL, MySQL, MongoDB &amp; data warehousing</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>API testing &amp; integration via Postman</span>
+                            <span>Docker, CI/CD, GCP Vertex AI &amp; Postman API verification</span>
                           </li>
                         </ul>
                       </div>
@@ -618,8 +630,8 @@
                     <p
                       class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
                     >
-                      I build reliable data preprocessing workflows, database architectures, and
-                      automated analytical scripts in Python and SQL.
+                      I engineer reliable ETL workflows, relational/vector databases, and scalable
+                      REST APIs to serve models in production.
                     </p>
                   </div>
                 </div>
@@ -660,7 +672,7 @@
                       <h3
                         class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
                       >
-                        VISUALIZATION &amp; WEB TOOLS
+                        FULL-STACK &amp; P2P SYSTEMS
                       </h3>
                     </div>
                     <div class="service-panel w-full">
@@ -672,19 +684,19 @@
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Executive BI visuals in Power BI &amp; Tableau</span>
+                            <span>TypeScript, Next.js &amp; Tailwind CSS web applications</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Version control &amp; collaboration with Git &amp; GitHub</span>
+                            <span>WebRTC peer-to-peer &amp; optical QR data transfer protocols</span>
                           </li>
                           <li class="flex items-start gap-3">
                             <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
                               >&#9632;</span
                             >
-                            <span>Responsive frontends with HTML5, CSS3 &amp; JavaScript</span>
+                            <span>Streaming OPFS file handling &amp; real-time client UX</span>
                           </li>
                         </ul>
                       </div>
@@ -714,8 +726,8 @@
                     <p
                       class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
                     >
-                      I craft clear visual narratives and interactive web interfaces so stakeholders
-                      can explore trends effortlessly.
+                      I build modern TypeScript applications—from AI analytics suites to zero-server
+                      WebRTC and optical QR file-transfer systems.
                     </p>
                   </div>
                 </div>
@@ -741,7 +753,7 @@
         </div>
       </section>
 
-      <!-- PROJECTS SECTION (SELECTED WORK) -->
+      <!-- PROJECTS SECTION (SELECTED WORK + ALL GITHUB PROJECTS) -->
       <section id="project" class="bg-[#050505] w-full text-white pt-10 md:pt-20 pb-24 px-6 md:px-16">
         <div
           class="flex flex-col lg:flex-row justify-between items-start w-full z-10 gap-10 lg:gap-0 mb-20 lg:mb-28"
@@ -759,8 +771,8 @@
 
           <div class="w-full lg:w-4/12 flex flex-col items-start lg:mt-4">
             <p class="text-gray-300 text-sm md:text-base font-light leading-relaxed mb-8">
-              Data-driven applications, predictive ML systems, and interactive analytics dashboards
-              built to solve real-world problems.
+              Featured builds from my GitHub—spanning AutoML analytics platforms, LLM RAG systems,
+              peer-to-peer transfer protocols, and interactive data dashboards.
             </p>
             <a
               href="https://github.com/Prabhanjanreddy08"
@@ -768,7 +780,7 @@
               rel="noopener noreferrer"
               class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black font-medium text-xs md:text-sm hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
             >
-              View GitHub
+              GitHub Profile (21 Repos)
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="w-3 h-3"
@@ -787,13 +799,206 @@
           </div>
         </div>
 
-        <div class="flex flex-col gap-24 lg:gap-36 w-full">
-          <!-- Project 01 -->
+        <!-- Featured Alternating Showcases -->
+        <div class="flex flex-col gap-24 lg:gap-32 w-full">
+          <!-- 01: AI Data Analytics Platform -->
           <div
             class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full group"
           >
             <div
-              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm border border-white/10"
+              class="spotlight-card w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#0b0b0b] rounded-2xl border border-white/10 p-8 flex flex-col justify-between"
+            >
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-widest text-[#ccff00]"
+                  >TypeScript &bull; FastAPI &bull; AutoML</span
+                >
+                <span class="px-3 py-1 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-[11px]"
+                  >Live on Vercel</span
+                >
+              </div>
+              <div class="relative z-10 my-auto">
+                <div class="grid grid-cols-3 gap-3 mb-4">
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <p class="text-[10px] text-gray-400 uppercase">Modules</p>
+                    <p class="text-2xl font-black text-white">15+</p>
+                  </div>
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <p class="text-[10px] text-gray-400 uppercase">Models Ranked</p>
+                    <p class="text-2xl font-black text-[#ccff00]">10+</p>
+                  </div>
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <p class="text-[10px] text-gray-400 uppercase">Explainability</p>
+                    <p class="text-lg font-bold text-white mt-1">SHAP/LIME</p>
+                  </div>
+                </div>
+                <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full w-4/5 bg-[#ccff00] rounded-full"></div>
+                </div>
+              </div>
+              <p class="relative z-10 text-xs text-gray-500 font-mono">
+                github.com/Prabhanjanreddy08/Ai-Data-Analytics
+              </p>
+            </div>
+
+            <div class="w-full lg:w-5/12 flex flex-col items-start">
+              <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
+                >01</span
+              >
+              <h3
+                class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
+              >
+                AI DATA ANALYTICS<br />PLATFORM
+              </h3>
+              <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                15-module full-stack analytics suite covering data import/profiling, automated
+                cleaning, feature engineering, EDA, and a one-click AutoML pipeline ranking 10+
+                models with SHAP/LIME explainability.
+              </p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <a
+                  href="https://ai-data-analytics-gray.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] transition-colors inline-flex items-center gap-2"
+                >
+                  Live Demo &nearr;
+                </a>
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Ai-Data-Analytics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02: RAG System (Document Q&A with LLMs) -->
+          <div
+            class="flex flex-col lg:flex-row-reverse items-center justify-between gap-12 lg:gap-16 w-full group"
+          >
+            <div
+              class="spotlight-card w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#0b0b0b] rounded-2xl border border-white/10 p-8 flex flex-col justify-between"
+            >
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-widest text-[#ccff00]"
+                  >Python &bull; FastAPI &bull; pgvector</span
+                >
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-300 text-[11px]"
+                  >LLM + Vector Search</span
+                >
+              </div>
+              <div class="relative z-10 my-auto space-y-3 font-mono text-xs">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-300">
+                  <span class="text-[#ccff00]">Documents:</span> PDF, DOCX, TXT, CSV, JSON
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-300">
+                  <span class="text-[#ccff00]">Embeddings:</span> all-MiniLM-L6-v2 &rarr; PostgreSQL pgvector
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-300">
+                  <span class="text-[#ccff00]">Providers:</span> OpenAI GPT-4 &amp; Anthropic Claude-3
+                </div>
+              </div>
+              <p class="relative z-10 text-xs text-gray-500 font-mono">
+                github.com/Prabhanjanreddy08/RAG_System
+              </p>
+            </div>
+
+            <div class="w-full lg:w-5/12 flex flex-col items-start">
+              <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
+                >02</span
+              >
+              <h3
+                class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
+              >
+                RAG DOCUMENT Q&amp;A<br />
+                <span class="font-light italic text-gray-300 lowercase font-serif-italic">with</span>
+                LLMS
+              </h3>
+              <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                Production-ready Retrieval Augmented Generation system built with FastAPI,
+                Streamlit, Sentence Transformers, and PostgreSQL pgvector supporting multi-format
+                document parsing, semantic chunking, and citation-aware answers.
+              </p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <a
+                  href="https://github.com/Prabhanjanreddy08/RAG_System"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] transition-colors inline-flex items-center gap-2"
+                >
+                  View Code &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03: Visualink (Optical QR File Transfer) -->
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full group"
+          >
+            <div
+              class="spotlight-card w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#0b0b0b] rounded-2xl border border-white/10 p-8 flex flex-col justify-between"
+            >
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-widest text-[#ccff00]"
+                  >TypeScript &bull; Optical P2P &bull; OPFS</span
+                >
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-300 text-[11px]"
+                  >100% Offline</span
+                >
+              </div>
+              <div class="relative z-10 my-auto space-y-3 font-mono text-xs">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-300">
+                  <span class="text-[#ccff00]">Channel:</span> Screen &rarr; Camera Air-Gapped QR Stream
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-300">
+                  <span class="text-[#ccff00]">Coding:</span> Luby Transform (LT) Fountain + CRC32
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-300">
+                  <span class="text-[#ccff00]">Protocol:</span> Binary VLQR/1 + Base45 + OPFS Disk Streaming
+                </div>
+              </div>
+              <p class="relative z-10 text-xs text-gray-500 font-mono">
+                github.com/Prabhanjanreddy08/Visualink
+              </p>
+            </div>
+
+            <div class="w-full lg:w-5/12 flex flex-col items-start">
+              <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
+                >03</span
+              >
+              <h3
+                class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
+              >
+                VISUALINK<br />OPTICAL TRANSFER
+              </h3>
+              <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                100% offline screen-to-camera file transfer web app using Luby Transform Fountain
+                coding, Base45 binary QR framing (VLQR/1), CRC32 checksums, and OPFS streaming—no
+                Wi-Fi, Bluetooth, or servers required.
+              </p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Visualink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] transition-colors inline-flex items-center gap-2"
+                >
+                  View Code &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04: Meme Virality Predictor -->
+          <div
+            class="flex flex-col lg:flex-row-reverse items-center justify-between gap-12 lg:gap-16 w-full group"
+          >
+            <div
+              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-2xl border border-white/10"
             >
               <img
                 src="./assets/Projects/Meme.png"
@@ -804,7 +1009,7 @@
             </div>
             <div class="w-full lg:w-5/12 flex flex-col items-start">
               <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
-                >01</span
+                >04</span
               >
               <h3
                 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
@@ -812,31 +1017,17 @@
                 MEME VIRALITY<br />PREDICTOR
               </h3>
               <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
-                AI-powered app predicting meme virality across platforms using A/B testing,
-                engagement metrics, and real-time insights to optimize content performance.
+                AI-powered Streamlit app predicting meme virality across platforms using A/B
+                testing, engagement metrics, and real-time insights.
               </p>
               <div class="flex items-center gap-4 flex-wrap">
                 <a
                   href="https://meme-virality-predictor-ih7xc4ccnbazdvdcwxvjrc.streamlit.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] transition-colors inline-flex items-center gap-2"
                 >
-                  Live Demo
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-3 h-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
-                    />
-                  </svg>
+                  Live Demo &nearr;
                 </a>
                 <a
                   href="https://github.com/Prabhanjanreddy08/Meme-Virality-Predictor"
@@ -845,32 +1036,17 @@
                   class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
                 >
                   GitHub
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                    />
-                  </svg>
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Project 02 -->
+          <!-- 05: Automobile Sales Dashboard -->
           <div
-            class="flex flex-col lg:flex-row-reverse items-center justify-between gap-12 lg:gap-16 w-full group"
+            class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full group"
           >
             <div
-              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm border border-white/10"
+              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-2xl border border-white/10"
             >
               <img
                 src="./assets/Projects/ASD.png"
@@ -881,7 +1057,7 @@
             </div>
             <div class="w-full lg:w-5/12 flex flex-col items-start">
               <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
-                >02</span
+                >05</span
               >
               <h3
                 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
@@ -890,30 +1066,16 @@
               </h3>
               <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
                 Interactive visualization of automobile sales statistics and recession trends,
-                enabling users to explore performance through dynamic charts and filters.
+                enabling dynamic chart exploration and filtering.
               </p>
               <div class="flex items-center gap-4 flex-wrap">
                 <a
                   href="https://automobile-sales-statistics-dashboard-prabhanjan08.streamlit.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] transition-colors inline-flex items-center gap-2"
                 >
-                  Live Demo
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-3 h-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
-                    />
-                  </svg>
+                  Live Demo &nearr;
                 </a>
                 <a
                   href="https://github.com/Prabhanjanreddy08/Automobile-Sales-Statistics-Dashboard"
@@ -922,32 +1084,17 @@
                   class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
                 >
                   GitHub
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                    />
-                  </svg>
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Project 03 -->
+          <!-- 06: Traffic Prediction -->
           <div
-            class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full group"
+            class="flex flex-col lg:flex-row-reverse items-center justify-between gap-12 lg:gap-16 w-full group"
           >
             <div
-              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm border border-white/10"
+              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-2xl border border-white/10"
             >
               <img
                 src="./assets/Projects/TrafficPre.png"
@@ -958,7 +1105,7 @@
             </div>
             <div class="w-full lg:w-5/12 flex flex-col items-start">
               <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
-                >03</span
+                >06</span
               >
               <h3
                 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
@@ -968,31 +1115,17 @@
                 SERIES
               </h3>
               <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
-                Time series analysis for traffic prediction, covering data preprocessing, visual
-                diagnostics, and forecasting traffic patterns using historical datasets.
+                Time series analysis for traffic prediction—covering preprocessing, diagnostic
+                visualization, and forecasting traffic patterns from historical datasets.
               </p>
               <div class="flex items-center gap-4 flex-wrap">
                 <a
                   href="https://github.com/Prabhanjanreddy08/Traffic-Prediction/blob/main/time_series_notebook_Maggie_Wolff.ipynb"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] transition-colors inline-flex items-center gap-2"
                 >
-                  View Notebook
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-3 h-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
-                    />
-                  </svg>
+                  View Notebook &nearr;
                 </a>
                 <a
                   href="https://github.com/Prabhanjanreddy08/Traffic-Prediction"
@@ -1001,22 +1134,230 @@
                   class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
                 >
                   GitHub
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                    />
-                  </svg>
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional GitHub Repositories Filter Grid -->
+        <div class="mt-28 pt-16 border-t border-white/10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#ccff00]"
+                >More from GitHub</span
+              >
+              <h3 class="text-2xl md:text-4xl font-black tracking-tight text-white mt-2 uppercase">
+                All Projects &amp; Experiments
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-filter="all"
+                class="filter-btn is-active px-4 py-1.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:border-[#ccff00] transition-colors cursor-pointer"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                data-filter="ai-data"
+                class="filter-btn px-4 py-1.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:border-[#ccff00] transition-colors cursor-pointer"
+              >
+                AI &amp; Data
+              </button>
+              <button
+                type="button"
+                data-filter="web-p2p"
+                class="filter-btn px-4 py-1.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:border-[#ccff00] transition-colors cursor-pointer"
+              >
+                Web &amp; P2P
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- ShareFast (sharep2p) -->
+            <div
+              data-category="web-p2p"
+              class="repo-card spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-[#ccff00]/60 transition-colors"
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="text-[#ccff00] font-mono">TypeScript &bull; WebRTC</span>
+                  <span class="text-gray-500">Live</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">ShareFast (sharep2p)</h4>
+                <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                  Lightning-fast peer-to-peer file transfer over WebRTC with 256KB chunking,
+                  6-digit OTP pairing, and instant QR code connection—no cloud uploads.
+                </p>
+              </div>
+              <div class="relative z-10 flex items-center gap-3">
+                <a
+                  href="https://droplinkp2p.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full bg-[#ccff00] text-black text-xs font-semibold hover:bg-[#b3e600] transition-colors"
+                  >Live &nearr;</a
+                >
+                <a
+                  href="https://github.com/Prabhanjanreddy08/sharep2p"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full border border-white/25 text-white text-xs hover:bg-white hover:text-black transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+
+            <!-- Startup Ecosystem Overview -->
+            <div
+              data-category="ai-data"
+              class="repo-card spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-[#ccff00]/60 transition-colors"
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="text-[#ccff00] font-mono">Python &bull; Streamlit</span>
+                  <span class="text-gray-500">Live</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">Startup Ecosystem Overview</h4>
+                <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                  Interactive Streamlit analytics dashboard exploring startup funding stages,
+                  ecosystem growth metrics, and investor drill-downs.
+                </p>
+              </div>
+              <div class="relative z-10 flex items-center gap-3">
+                <a
+                  href="https://startup-ecosystem-overview-projectgit.streamlit.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full bg-[#ccff00] text-black text-xs font-semibold hover:bg-[#b3e600] transition-colors"
+                  >Live &nearr;</a
+                >
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Startup-Ecosystem-Overview"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full border border-white/25 text-white text-xs hover:bg-white hover:text-black transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+
+            <!-- Renewable Energy Data Analysis -->
+            <div
+              data-category="ai-data"
+              class="repo-card spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-[#ccff00]/60 transition-colors"
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="text-[#ccff00] font-mono">R &bull; tidyverse &bull; ggplot2</span>
+                  <span class="text-gray-500">Data Science</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">Renewable Share Energy</h4>
+                <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                  End-to-end statistical analysis in R covering data cleaning, EDA, regression
+                  modeling, hypothesis testing, and renewable energy visualizations.
+                </p>
+              </div>
+              <div class="relative z-10 flex items-center gap-3">
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Renewable-Share-Energy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full border border-white/25 text-white text-xs hover:bg-[#ccff00] hover:text-black hover:border-[#ccff00] transition-colors"
+                  >GitHub &nearr;</a
+                >
+              </div>
+            </div>
+
+            <!-- OpenMusic -->
+            <div
+              data-category="web-p2p"
+              class="repo-card spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-[#ccff00]/60 transition-colors"
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="text-[#ccff00] font-mono">TypeScript &bull; Full-Stack</span>
+                  <span class="text-gray-500">Live</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">OpenMusic</h4>
+                <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                  TypeScript full-stack web workspace deployed on Vercel with an API server and
+                  modern web client architecture.
+                </p>
+              </div>
+              <div class="relative z-10 flex items-center gap-3">
+                <a
+                  href="https://openmusic-ruby.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full bg-[#ccff00] text-black text-xs font-semibold hover:bg-[#b3e600] transition-colors"
+                  >Live &nearr;</a
+                >
+                <a
+                  href="https://github.com/Prabhanjanreddy08/openmusic"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full border border-white/25 text-white text-xs hover:bg-white hover:text-black transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+
+            <!-- Course Recommender -->
+            <div
+              data-category="ai-data"
+              class="repo-card spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-[#ccff00]/60 transition-colors"
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="text-[#ccff00] font-mono">Python &bull; ML</span>
+                  <span class="text-gray-500">Recommender</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">Course Recommender</h4>
+                <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                  Python recommendation system helping learners discover relevant courses using
+                  similarity matching and data-driven filtering.
+                </p>
+              </div>
+              <div class="relative z-10 flex items-center gap-3">
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Course-Recommender"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full border border-white/25 text-white text-xs hover:bg-[#ccff00] hover:text-black hover:border-[#ccff00] transition-colors"
+                  >GitHub &nearr;</a
+                >
+              </div>
+            </div>
+
+            <!-- ShareFast (AirLink) -->
+            <div
+              data-category="web-p2p"
+              class="repo-card spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-[#ccff00]/60 transition-colors"
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs mb-3">
+                  <span class="text-[#ccff00] font-mono">TypeScript &bull; Node WS</span>
+                  <span class="text-gray-500">Local P2P</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">ShareFast (AirLink)</h4>
+                <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                  Offline local-network / WebRTC peer-to-peer file sharing application built for
+                  AirDrop-like transfers without cloud storage servers.
+                </p>
+              </div>
+              <div class="relative z-10 flex items-center gap-3">
+                <a
+                  href="https://github.com/Prabhanjanreddy08/ShareFast"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-1.5 rounded-full border border-white/25 text-white text-xs hover:bg-[#ccff00] hover:text-black hover:border-[#ccff00] transition-colors"
+                  >GitHub &nearr;</a
+                >
               </div>
             </div>
           </div>
@@ -1047,7 +1388,7 @@
           <!-- Education Cards -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
             <div
-              class="bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-[#ccff00]/50 transition-colors"
+              class="spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-[#ccff00]/50 transition-colors"
             >
               <img
                 src="./assets/images/educat/colg.jpg"
@@ -1055,12 +1396,12 @@
                 class="w-full sm:w-44 h-44 sm:h-auto object-cover opacity-90"
                 draggable="false"
               />
-              <div class="p-6 flex flex-col justify-between">
+              <div class="p-6 flex flex-col justify-between relative z-10">
                 <div>
                   <span class="text-[#ccff00] text-xs font-bold uppercase tracking-widest"
-                    >2021 – 2025</span
+                    >2021 – 2025 | CGPA: 7.45 / 10</span
                   >
-                  <h3 class="text-xl font-bold text-white mt-1">B.Tech (CSE-AI)</h3>
+                  <h3 class="text-xl font-bold text-white mt-1">B.Tech, Computer Science (CSE-AI)</h3>
                   <p class="text-gray-300 text-sm mt-1">
                     Parul Institute of Engineering &amp; Technology | PU
                   </p>
@@ -1070,7 +1411,7 @@
             </div>
 
             <div
-              class="bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-[#ccff00]/50 transition-colors"
+              class="spotlight-card bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-[#ccff00]/50 transition-colors"
             >
               <img
                 src="./assets/images/educat/JC.png"
@@ -1078,15 +1419,15 @@
                 class="w-full sm:w-44 h-44 sm:h-auto object-cover opacity-90"
                 draggable="false"
               />
-              <div class="p-6 flex flex-col justify-between">
+              <div class="p-6 flex flex-col justify-between relative z-10">
                 <div>
                   <span class="text-[#ccff00] text-xs font-bold uppercase tracking-widest"
-                    >2019 – 2021 | Completed</span
+                    >2019 – 2021 | 97.8%</span
                   >
                   <h3 class="text-xl font-bold text-white mt-1">
-                    MPC | Mathematics, Physics &amp; Chemistry
+                    Intermediate (12th), MPC
                   </h3>
-                  <p class="text-gray-300 text-sm mt-1">Narayana Junior College | Intermediate</p>
+                  <p class="text-gray-300 text-sm mt-1">Narayana Junior College</p>
                   <p class="text-gray-500 text-xs mt-1">Bhagyalatha Campus, Hyderabad</p>
                 </div>
               </div>
@@ -1102,7 +1443,7 @@
               href="./assets/Certificates/Python_Essentials_1.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+              class="spotlight-card group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
             >
               <div class="aspect-[16/10] bg-[#111] overflow-hidden">
                 <img
@@ -1111,7 +1452,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-5 flex items-center justify-between">
+              <div class="p-5 flex items-center justify-between relative z-10">
                 <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
                   >Python Essentials 1</span
                 >
@@ -1123,7 +1464,7 @@
               href="./assets/Certificates/Python_Essentials_2.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+              class="spotlight-card group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
             >
               <div class="aspect-[16/10] bg-[#111] overflow-hidden">
                 <img
@@ -1132,7 +1473,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-5 flex items-center justify-between">
+              <div class="p-5 flex items-center justify-between relative z-10">
                 <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
                   >Python Essentials 2</span
                 >
@@ -1144,7 +1485,7 @@
               href="./assets/Certificates/Coursera ML.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+              class="spotlight-card group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
             >
               <div class="aspect-[16/10] bg-[#111] overflow-hidden">
                 <img
@@ -1153,7 +1494,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-5 flex items-center justify-between">
+              <div class="p-5 flex items-center justify-between relative z-10">
                 <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
                   >IBM Machine Learning</span
                 >
@@ -1165,7 +1506,7 @@
               href="./assets/Certificates/Coursera GDA.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+              class="spotlight-card group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
             >
               <div class="aspect-[16/10] bg-[#111] overflow-hidden">
                 <img
@@ -1174,7 +1515,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-5 flex items-center justify-between">
+              <div class="p-5 flex items-center justify-between relative z-10">
                 <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
                   >Google Data Analytics</span
                 >
@@ -1186,7 +1527,7 @@
               href="./assets/Certificates/Coursera IBM-DA.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+              class="spotlight-card group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
             >
               <div class="aspect-[16/10] bg-[#111] overflow-hidden">
                 <img
@@ -1195,7 +1536,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-5 flex items-center justify-between">
+              <div class="p-5 flex items-center justify-between relative z-10">
                 <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
                   >IBM Data Analytics</span
                 >
@@ -1207,7 +1548,7 @@
               href="./assets/Certificates/Coursera DS.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+              class="spotlight-card group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
             >
               <div class="aspect-[16/10] bg-[#111] overflow-hidden">
                 <img
@@ -1216,7 +1557,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div class="p-5 flex items-center justify-between">
+              <div class="p-5 flex items-center justify-between relative z-10">
                 <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
                   >IBM Data Science</span
                 >
@@ -1262,7 +1603,7 @@
               <div>
                 <p class="text-sm font-bold text-white">Chatla Prabhanjan Reddy</p>
                 <p class="text-xs text-[#ccff00] tracking-wide">
-                  Open to Data &amp; AI opportunities
+                  Open to ML, Data Science &amp; AI roles
                 </p>
               </div>
             </div>
@@ -1492,7 +1833,7 @@
           >
             <h3 class="text-lg md:text-2xl font-medium mb-2">Let's build something</h3>
             <p class="text-gray-400 text-sm mb-6 max-w-xs">
-              Open for data analytics, machine learning, and data engineering roles &amp;
+              Open for ML engineering, data science, and data engineering roles &amp;
               collaborations.
             </p>
             <a
