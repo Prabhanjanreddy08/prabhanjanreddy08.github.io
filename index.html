@@ -1,577 +1,1568 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="jigar sable, portfolio, jigar, full stack dev, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
-    <meta name="description" content="Welcome to Jigar's Portfolio. Full-Stack Web Developer and Android App Developer" />
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Favicon -->
-    <link id='favicon' rel="shortcut icon" href="./assets/images/hero.png" type="image/x-png">
-    <title>Portfolio | Prabhanjan </title>
-</head>
-<body >
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="Chatla Prabhanjan Reddy, Prabhanjan, Data Analyst, Data Science, Data Engineer, Machine Learning, Python, SQL, Power BI, Portfolio"
+    />
+    <meta
+      name="description"
+      content="Portfolio of Chatla Prabhanjan Reddy — Aspiring Data Analyst, Data Scientist, and Data Engineer."
+    />
+    <link
+      id="favicon"
+      rel="shortcut icon"
+      href="./assets/images/profile-headshot.jpg"
+      type="image/jpeg"
+    />
+    <title>Prabhanjan | Portfolio</title>
 
-<!-- pre loader -->
-<!-- <div class="loader-container">
-  <img draggable="false" src="./assets/images/preloader.gif" alt="">
-</div> -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
 
-<!-- navbar starts -->
-<header>
-        <a href="/" class="logo"><i class="fas fa-chart-line"></i> C.P </a>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-        <div id="menu" class="fas fa-bars"></div>
-        <nav class="navbar">
-            <ul>
-            <li><a class="active" href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#work">Projects</a></li>
-           <!-- <li><a href="#experience">Experience</a></li>-->
-            <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-</header>
-<!-- navbar ends -->
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body class="bg-[#050505] text-white antialiased selection:bg-[#ccff00] selection:text-black">
+    <!-- Fixed Auto-Hiding Navbar -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-5 md:px-12 md:py-6 transition-all duration-700 ease-in-out -translate-y-full opacity-0 bg-black/40 backdrop-blur-md border-b border-white/5"
+    >
+      <a
+        href="#home"
+        class="text-white font-black text-xl md:text-2xl tracking-widest uppercase cursor-pointer relative z-50 hover:text-[#ccff00] transition-colors"
+      >
+        Prabhanjan
+      </a>
 
+      <div class="hidden md:flex items-center gap-8">
+        <a
+          href="#home"
+          class="text-gray-300 text-sm hover:text-[#ccff00] transition-colors uppercase tracking-wider font-medium"
+          >Home</a
+        >
+        <a
+          href="#about"
+          class="text-gray-300 text-sm hover:text-[#ccff00] transition-colors uppercase tracking-wider font-medium"
+          >About</a
+        >
+        <a
+          href="#service"
+          class="text-gray-300 text-sm hover:text-[#ccff00] transition-colors uppercase tracking-wider font-medium"
+          >Service</a
+        >
+        <a
+          href="#project"
+          class="text-gray-300 text-sm hover:text-[#ccff00] transition-colors uppercase tracking-wider font-medium"
+          >Project</a
+        >
+        <a
+          href="#contact"
+          class="text-gray-300 text-sm hover:text-[#ccff00] transition-colors uppercase tracking-wider font-medium"
+          >Contact</a
+        >
+        <a
+          href="./assets/Certificates/Prabhanjan Reddy.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-1.5 rounded-full border border-[#ccff00] text-[#ccff00] text-xs uppercase tracking-wider font-semibold hover:bg-[#ccff00] hover:text-black transition-colors"
+          >Resume</a
+        >
+      </div>
 
-<!-- hero section starts -->
-<section class="home" id="home">
-    <div id="particles-js"></div>
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        class="md:hidden text-white cursor-pointer hover:text-[#ccff00] transition-colors relative z-50 p-2"
+      >
+        <svg
+          id="menu-icon-open"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-7 w-7"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16m-7 6h7"
+          />
+        </svg>
+        <svg
+          id="menu-icon-close"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-7 w-7 hidden"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </nav>
 
-    <div class="content">
-    <h2>Hi There,<br/> I'm Chatla Prabhanjan Reddy</h2>
-    <p>i am into <span class="typing-text"></span></p>
-    <a href="#about" class="btn"><span>About Me</span>
-      <i class="fas fa-arrow-circle-down"></i>
-    </a>
-    <div class="socials">
-        <ul class="social-icons">
-          <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/chatla-prabhanjan-reddy-b80821252/" target="_blank"><i class="fab fa-linkedin"></i></a></li> 
-          <li><a class="github" aria-label="GitHub" href="https://github.com/Prabhanjanreddy08" target="_blank"><i class="fab fa-github"></i></a></li>
-          <li><a class="twitter" aria-label="Twitter" href="https://x.com/CPrabhanjanRed1" target="_blank"><i class="fab fa-twitter"></i></a></li>
-          <li><a class="instagram" aria-label="Instagram" href="https://www.instagram.com/prabhanjan_reddy.08/"><i class="fab fa-instagram" target="_blank"></i></a></li>
-        </ul>
+    <!-- Fullscreen Mobile Overlay Menu -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 bg-[#0a0a0a] flex flex-col items-center justify-center transition-all duration-500 ease-in-out md:hidden opacity-0 invisible"
+    >
+      <div class="flex flex-col items-center gap-7">
+        <a
+          href="#home"
+          class="text-white text-3xl font-black uppercase tracking-widest hover:text-[#ccff00] transition-colors"
+          >Home</a
+        >
+        <a
+          href="#about"
+          class="text-white text-3xl font-black uppercase tracking-widest hover:text-[#ccff00] transition-colors"
+          >About</a
+        >
+        <a
+          href="#service"
+          class="text-white text-3xl font-black uppercase tracking-widest hover:text-[#ccff00] transition-colors"
+          >Service</a
+        >
+        <a
+          href="#project"
+          class="text-white text-3xl font-black uppercase tracking-widest hover:text-[#ccff00] transition-colors"
+          >Project</a
+        >
+        <a
+          href="#contact"
+          class="text-white text-3xl font-black uppercase tracking-widest hover:text-[#ccff00] transition-colors"
+          >Contact</a
+        >
+        <a
+          href="./assets/Certificates/Prabhanjan Reddy.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 px-7 py-2.5 rounded-full bg-[#ccff00] text-black text-sm font-bold uppercase tracking-widest"
+          >Resume</a
+        >
       </div>
     </div>
-<div class="image">
-    <img draggable="false" class="tilt" src="./assets/images/hero.png" alt="">
-</div>
-</section>
-<!-- hero section ends -->
 
+    <main>
+      <!-- HERO SECTION -->
+      <section
+        id="home"
+        class="relative min-h-screen flex items-end justify-center overflow-hidden"
+        style="background: radial-gradient(circle, #222222 0%, #000000 80%)"
+      >
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
 
-<!-- about section starts -->
-<section class="about" id="about">
-    <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
-    
-    <div class="row">
+        <!-- Center Scramble Title + Role + Contact Pill -->
+        <div
+          id="hero-text-wrap"
+          class="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none select-none flex flex-col items-start w-max"
+        >
+          <h1
+            id="hero-title"
+            class="text-[15vw] md:text-[9.5rem] lg:text-[13.5rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl pr-2 md:pr-6 leading-none uppercase"
+          >
+            PRABHANJAN
+          </h1>
 
-    <div class="image">
-        <img draggable="false" class="tilt" src="./assets/images/AboutPflr.jpg" alt="">
-    </div>
-    <div class="content">
-        <h3>I'm Prabhanjan</h3>
-        <span class="tag">Aspiring Data Analyst | Data Science | Data Engineer</span>
-        
-        <p>I am a passionate data enthusiast with a strong interest in analytics, machine learning, and building data-driven solutions.
-          I love working with complex datasets to uncover hidden patterns, extract meaningful insights, and create actionable strategies. 
-          Skilled in Python, SQL, and data visualization tools, I am continuously enhancing my technical expertise through real-world projects and continuous learning. 
-          I am particularly interested in solving challenging problems, optimizing processes, and contributing to data-centric decision-making. 
-          With a mindset focused on growth and innovation, I am excited to advance my journey in the fields of Data Analysis, Data Science, and Data Engineering. </p>
-        
-        <!-- <div class="box-container">
-             <div class="box">
-              <p><span> age: </span> 20</p>
-              <p><span> phone : </span> +91 XXX-XXX-XXXX</p>
-            </div>
-            <div class="box">
-              <p><span> email : </span> prabhanjanreddy08@gmail.com</p>
-              <p><span> place : </span> Hyderabad, Telangana, India - 501203</p>
-            </div>
-        </div>-->
-        
-        <div class="resumebtn">
-            <a href="./assets/Certificates/Prabhanjan Reddy.pdf" target="_blank" class="btn"><span>Resume</span>
-              <i class="fas fa-cloud-download-alt"></i>
+          <p
+            id="hero-role"
+            class="absolute -bottom-9 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-6 text-white text-base md:text-2xl lg:text-4xl drop-shadow-md z-10 opacity-0 w-max"
+          >
+            <span class="font-bold">Data Analyst</span>
+            <span class="font-light italic text-gray-300 font-serif-italic">&amp; AI Developer</span>
+          </p>
 
+          <div
+            id="hero-cta"
+            class="absolute -bottom-24 left-1/2 -translate-x-1/2 md:translate-x-0 md:-bottom-12 md:left-auto md:right-12 flex items-center gap-2 md:gap-4 pointer-events-auto z-20 opacity-0 w-max"
+          >
+            <a
+              href="#contact"
+              aria-label="Scroll to contact"
+              class="group w-8 h-8 md:w-12 md:h-12 rounded-full border border-gray-400/30 flex items-center justify-center backdrop-blur-md bg-black/30 hover:bg-[#ccff00] hover:border-[#ccff00] transition-all duration-300 cursor-pointer"
+            >
+              <svg
+                class="w-3 h-3 md:w-4 md:h-4 text-gray-300 group-hover:text-black transition-transform duration-300 group-hover:rotate-45"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 7L7 17M7 17H16M7 17V8"
+                />
+              </svg>
             </a>
+            <a
+              href="#contact"
+              class="px-4 py-1.5 md:px-6 md:py-2.5 rounded-full border border-gray-400/30 flex items-center justify-center backdrop-blur-md bg-black/30 hover:bg-white/10 hover:border-gray-400/50 transition-all cursor-pointer"
+            >
+              <span class="text-gray-300 text-xs md:text-base italic font-light tracking-wider"
+                >Contact</span
+              >
+            </a>
+          </div>
         </div>
 
-    </div>
-    </div>
-</section>
-<!-- about section ends -->
+        <!-- Hero Studio Portrait (Uploaded Image 2) -->
+        <div
+          id="hero-image-wrap"
+          class="relative z-10 text-center text-white flex flex-col items-center w-full pointer-events-none opacity-0"
+        >
+          <img
+            id="hero-portrait-img"
+            src="./assets/images/hero-portrait.jpg"
+            alt="Chatla Prabhanjan Reddy studio portrait"
+            class="w-[82vw] max-w-md md:max-w-lg max-h-[68vh] object-contain object-bottom hero-portrait-mask drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+            draggable="false"
+          />
+        </div>
+      </section>
 
-<!-- skills section starts -->
-<section class="skills" id="skills">
+      <!-- ABOUT / INTRO SECTION -->
+      <section
+        id="about"
+        class="min-h-screen bg-[#050505] text-white pt-24 pb-0 px-6 md:px-16 flex flex-col justify-between relative overflow-hidden"
+      >
+        <div class="max-w-7xl mx-auto w-full z-10 pb-16">
+          <h2
+            class="gsap-reveal-up lg:hidden text-center text-[18vw] md:text-[8rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-none mb-10 md:mb-16"
+          >
+            Intro
+          </h2>
 
-    <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-center">
+            <!-- Stipple Portrait (Uploaded Image 1) -->
+            <div class="flex justify-center lg:justify-start pl-0 lg:pl-12">
+              <img
+                src="./assets/images/about-stipple.jpg"
+                alt="Chatla Prabhanjan Reddy stipple artwork portrait"
+                class="w-64 md:w-80 lg:w-96 object-contain stipple-mask drop-shadow-2xl"
+                draggable="false"
+              />
+            </div>
 
-    <div class="container">
-          <div class="row" id="skillsContainer">
+            <!-- Bio Glass Card -->
+            <div class="flex flex-col justify-center space-y-8 z-10 w-full px-2 md:px-0">
+              <h2
+                class="gsap-reveal-up hidden lg:block text-[10rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-none"
+              >
+                Intro
+              </h2>
 
-            <!-- <div class="bar">
-              <div class="info">
-                <img src="https://img.icons8.com/color/48/000000/adobe-xd.png"/>
-                <span>AdobeXD</span>
+              <div
+                class="relative bg-white/5 backdrop-blur-md p-6 md:p-10 rounded-3xl border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.25)] hover:bg-white/[0.07] transition-colors duration-300 text-center lg:text-left"
+              >
+                <p
+                  id="intro-paragraph"
+                  class="text-gray-300 text-base md:text-lg lg:text-xl leading-relaxed font-light"
+                ></p>
+
+                <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                  <a
+                    href="./assets/Certificates/Prabhanjan Reddy.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#ccff00] text-black font-semibold text-xs md:text-sm hover:bg-[#b3e600] transition-colors"
+                  >
+                    Download Resume
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                      />
+                    </svg>
+                  </a>
+                  <span class="text-xs text-gray-400 tracking-wider uppercase">
+                    Hyderabad, India
+                  </span>
+                </div>
               </div>
-            </div> -->
-
-      </div>
-</div>
-</section>
-<!-- skills section ends -->
-
-
-<!-- education section starts -->
-<section class="education" id="education">
-
-  <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
-
-  <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
-
-  <div class="box-container">
-
-    <div class="box">
-        <div class="image">
-        <img draggable="false" src="./assets/images/educat/colg.jpg" alt="">
+            </div>
+          </div>
         </div>
-        <div class="content">
-        <h3>B.Tech (CSE-AI)</h3>
-        <p>Parul Institute of Engineering & Technology | PU</p>
-        <p>Vadodara, Gujarath</p>
-        <h4>2021-2025 | Pursuing</h4>
+
+        <!-- 4-Row Infinite Skills Marquee -->
+        <div
+          class="marquee-track flex flex-col border-t border-white/5 bg-[#030303] py-5 mt-auto -mx-6 md:-mx-16"
+        >
+          <div class="flex overflow-hidden whitespace-nowrap mb-2">
+            <div id="marquee-row-1" class="flex animate-marquee w-max"></div>
+          </div>
+          <div class="flex overflow-hidden whitespace-nowrap mb-2">
+            <div id="marquee-row-2" class="flex animate-marquee-reverse w-max"></div>
+          </div>
+          <div class="flex overflow-hidden whitespace-nowrap mb-2">
+            <div id="marquee-row-3" class="flex animate-marquee w-max"></div>
+          </div>
+          <div class="flex overflow-hidden whitespace-nowrap">
+            <div id="marquee-row-4" class="flex animate-marquee-reverse w-max"></div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <div class="box">
-      <div class="image">
-      <img draggable="false" src="./assets/images/educat/JC.png" alt="">
-      </div>
-      <div class="content">
-      <h3>MPC | Mathematics, Physics, and Chemistry</h3>
-      <p>Narayana Junior college | Intermediate</p>
-      <p>Bhagyalatha Campus, Hyderabad</p>
-      <h4>2019-2021 | Completed</h4>
-      </div>
-    </div>
-  </div>
-
-  <!-- Heading -->
-<h1 class="heading" style="margin-top: 2rem;">
-  <i class="fas fa-award"></i> Online <span>Accreditation</span>
-</h1>
-
-<!-- Certificates Grid -->
-<div class="box-containers">
-
-  <div class="boxs">
-    <div class="image">
-      <img draggable="false" src="./assets/Certificates/PE1.png" alt="Certificate 1">
-    </div>
-    <div class="content">
-      <h3>Python Essential-1</h3>
-    </div>
-    <div class="info-icon">
-      <a href="assets/Certificates/Python_Essentials_1.pdf" target="_blank">
-      <i class="fas fa-info-circle"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="boxs">
-    <div class="image">
-      <img draggable="false" src="./assets/Certificates/PE2.png" alt="Certificate 2">
-    </div>
-    <div class="content">
-      <h3>Python Essential-1</h3>
-    </div>
-    <div class="info-icon">
-      <a href="assets/Certificates/Python_Essentials_2.pdf" target="_blank">
-        <i class="fas fa-info-circle"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="boxs">
-    <div class="image">
-      <img draggable="false" src="./assets/Certificates/IBM-ML.png" alt="Certificate 3">
-    </div>
-    <div class="content">
-      <h3>IBM Machine Learning</h3>
-    </div>
-    <div class="info-icon">
-      <a href="assets/Certificates/Coursera ML.pdf" target="_blank">
-        <i class="fas fa-info-circle"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="boxs">
-    <div class="image">
-      <img draggable="false" src="./assets/Certificates/C-GDA.png" alt="Certificate 4">
-    </div>
-    <div class="content">
-      <h3>Google Data analytics</h3>
-    </div>
-    <div class="info-icon">
-      <a href="assets/Certificates/Coursera GDA.pdf" target="_blank">
-        <i class="fas fa-info-circle"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="boxs">
-    <div class="image">
-      <img draggable="false" src="./assets/Certificates/C-IBMDA.png" alt="Certificate 5">
-    </div>
-    <div class="content">
-      <h3>IBM Data analytics</h3>
-    </div>
-    <div class="info-icon">
-      <a href="assets/Certificates/Coursera DS.pdf" target="_blank">
-        <i class="fas fa-info-circle"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="boxs">
-    <div class="image">
-      <img draggable="false" src="./assets/Certificates/C-IBMDS.png" alt="Certificate 6">
-    </div>
-    <div class="content">
-      <h3>IBM Data Science</h3>
-    </div>
-    <div class="info-icon">
-      <a href="assets/Certificates/Coursera IBM-DA.pdf" target="_blank">
-        <i class="fas fa-info-circle"></i>
-      </a>
-    </div>
-  </div>
-
-</section>
-<!-- education section ends -->
-
-
-<!-- work project section starts -->
-<section class="work" id="work">
-
-  <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
-
-  <div class="box-container">
-
-    <div class="box tilt">
-      <img draggable="false" src="./assets/Projects/Meme.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Meme Virality Predictor</h3>
+      <!-- SERVICES ACCORDION SECTION -->
+      <section
+        id="service"
+        class="bg-[#050505] text-white pt-16 pb-16 md:pb-24 px-6 md:px-16 flex flex-col relative overflow-hidden"
+      >
+        <div class="flex flex-col md:flex-row items-end md:items-start justify-end w-full z-0 pb-12">
+          <h2
+            id="service-heading"
+            class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-[1.05] md:leading-[0.9] text-right uppercase"
+          >
+            WHAT I<br />CAN DO
+          </h2>
         </div>
-        <div class="desc">
-          <p>AI-powered app predicts meme virality across platforms using A/B testing, engagement metrics, and real-time insights to optimize content performance.</p>
-          <div class="btns">
-            <a href="https://meme-virality-predictor-ih7xc4ccnbazdvdcwxvjrc.streamlit.app/" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/Prabhanjanreddy08/Meme-Virality-Predictor" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
+
+        <div class="z-10 relative mt-0 -mx-6 md:-mx-16 border-t border-white/20">
+          <!-- 01 -->
+          <div
+            class="service-item is-open border-b border-white/20 py-5 md:py-7 px-6 md:px-16 cursor-pointer transition-all duration-300 ease-in-out"
+          >
+            <div class="flex flex-col lg:flex-row justify-between items-start">
+              <div class="flex items-start justify-between w-full lg:w-1/2 gap-2">
+                <div class="flex items-start gap-4 md:gap-16 w-full min-w-0">
+                  <div class="h-7 flex items-center md:h-10 flex-shrink-0">
+                    <span class="service-num text-lg md:text-3xl font-medium text-white leading-none"
+                      >01</span
+                    >
+                  </div>
+                  <div class="flex flex-col w-full min-w-0">
+                    <div class="h-7 flex items-center md:h-10">
+                      <h3
+                        class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
+                      >
+                        DATA ANALYTICS &amp; BI
+                      </h3>
+                    </div>
+                    <div class="service-panel w-full">
+                      <div class="pt-6 lg:pt-8 flex flex-col gap-3">
+                        <ul
+                          class="service-bullets text-sm md:text-base font-light space-y-2 text-gray-300"
+                        >
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Exploratory data analysis &amp; KPI storytelling</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Interactive Power BI, Tableau &amp; Streamlit dashboards</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>SQL querying, data cleaning &amp; statistical reporting</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="h-7 flex items-center flex-shrink-0 lg:hidden">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-6 h-6 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flex flex-row gap-6 w-full lg:w-1/2 justify-between lg:justify-end items-start">
+                <div class="service-panel flex flex-col items-start w-full">
+                  <div class="pt-4 md:pt-6 lg:pt-[56px] flex flex-col gap-6 w-full pr-0 lg:pr-12">
+                    <p
+                      class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
+                    >
+                      I transform messy, complex datasets into clear business insights and
+                      interactive dashboards that guide decision-making.
+                    </p>
+                    <a
+                      href="#project"
+                      class="service-cta font-bold uppercase tracking-wider text-xs md:text-sm px-6 py-3 border bg-[#ccff00] text-black border-[#ccff00] transition-colors duration-300 inline-flex items-center gap-2 w-max"
+                    >
+                      <span class="w-2 h-2 border-t border-l border-current"></span>
+                      VIEW PROJECTS
+                      <span class="w-2 h-2 border-b border-r border-current"></span>
+                    </a>
+                  </div>
+                </div>
+                <div class="hidden lg:flex flex-shrink-0 h-10 items-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-10 h-10 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div
+            class="service-item border-b border-white/20 py-5 md:py-7 px-6 md:px-16 cursor-pointer transition-all duration-300 ease-in-out"
+          >
+            <div class="flex flex-col lg:flex-row justify-between items-start">
+              <div class="flex items-start justify-between w-full lg:w-1/2 gap-2">
+                <div class="flex items-start gap-4 md:gap-16 w-full min-w-0">
+                  <div class="h-7 flex items-center md:h-10 flex-shrink-0">
+                    <span class="service-num text-lg md:text-3xl font-medium text-white leading-none"
+                      >02</span
+                    >
+                  </div>
+                  <div class="flex flex-col w-full min-w-0">
+                    <div class="h-7 flex items-center md:h-10">
+                      <h3
+                        class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
+                      >
+                        MACHINE LEARNING &amp; AI
+                      </h3>
+                    </div>
+                    <div class="service-panel w-full">
+                      <div class="pt-6 lg:pt-8 flex flex-col gap-3">
+                        <ul
+                          class="service-bullets text-sm md:text-base font-light space-y-2 text-gray-300"
+                        >
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Predictive modeling with Scikit-Learn &amp; TensorFlow</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Time-series forecasting &amp; A/B engagement optimization</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Feature engineering, model evaluation &amp; deployment</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="h-7 flex items-center flex-shrink-0 lg:hidden">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-6 h-6 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-row gap-6 w-full lg:w-1/2 justify-between lg:justify-end items-start">
+                <div class="service-panel flex flex-col items-start w-full">
+                  <div class="pt-4 md:pt-6 lg:pt-[56px] flex flex-col gap-6 w-full pr-0 lg:pr-12">
+                    <p
+                      class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
+                    >
+                      I design, train, and deploy machine learning models for classification,
+                      forecasting, and real-time intelligent web apps.
+                    </p>
+                  </div>
+                </div>
+                <div class="hidden lg:flex flex-shrink-0 h-10 items-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-10 h-10 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div
+            class="service-item border-b border-white/20 py-5 md:py-7 px-6 md:px-16 cursor-pointer transition-all duration-300 ease-in-out"
+          >
+            <div class="flex flex-col lg:flex-row justify-between items-start">
+              <div class="flex items-start justify-between w-full lg:w-1/2 gap-2">
+                <div class="flex items-start gap-4 md:gap-16 w-full min-w-0">
+                  <div class="h-7 flex items-center md:h-10 flex-shrink-0">
+                    <span class="service-num text-lg md:text-3xl font-medium text-white leading-none"
+                      >03</span
+                    >
+                  </div>
+                  <div class="flex flex-col w-full min-w-0">
+                    <div class="h-7 flex items-center md:h-10">
+                      <h3
+                        class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
+                      >
+                        PYTHON &amp; SQL ENGINEERING
+                      </h3>
+                    </div>
+                    <div class="service-panel w-full">
+                      <div class="pt-6 lg:pt-8 flex flex-col gap-3">
+                        <ul
+                          class="service-bullets text-sm md:text-base font-light space-y-2 text-gray-300"
+                        >
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Python pipelines with NumPy &amp; Pandas</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Relational schema design &amp; MySQL / SQL-DBMS optimization</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>API testing &amp; integration via Postman</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="h-7 flex items-center flex-shrink-0 lg:hidden">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-6 h-6 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-row gap-6 w-full lg:w-1/2 justify-between lg:justify-end items-start">
+                <div class="service-panel flex flex-col items-start w-full">
+                  <div class="pt-4 md:pt-6 lg:pt-[56px] flex flex-col gap-6 w-full pr-0 lg:pr-12">
+                    <p
+                      class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
+                    >
+                      I build reliable data preprocessing workflows, database architectures, and
+                      automated analytical scripts in Python and SQL.
+                    </p>
+                  </div>
+                </div>
+                <div class="hidden lg:flex flex-shrink-0 h-10 items-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-10 h-10 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div
+            class="service-item border-b border-white/20 py-5 md:py-7 px-6 md:px-16 cursor-pointer transition-all duration-300 ease-in-out"
+          >
+            <div class="flex flex-col lg:flex-row justify-between items-start">
+              <div class="flex items-start justify-between w-full lg:w-1/2 gap-2">
+                <div class="flex items-start gap-4 md:gap-16 w-full min-w-0">
+                  <div class="h-7 flex items-center md:h-10 flex-shrink-0">
+                    <span class="service-num text-lg md:text-3xl font-medium text-white leading-none"
+                      >04</span
+                    >
+                  </div>
+                  <div class="flex flex-col w-full min-w-0">
+                    <div class="h-7 flex items-center md:h-10">
+                      <h3
+                        class="service-title text-xs sm:text-sm md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-none text-white whitespace-nowrap overflow-hidden text-ellipsis"
+                      >
+                        VISUALIZATION &amp; WEB TOOLS
+                      </h3>
+                    </div>
+                    <div class="service-panel w-full">
+                      <div class="pt-6 lg:pt-8 flex flex-col gap-3">
+                        <ul
+                          class="service-bullets text-sm md:text-base font-light space-y-2 text-gray-300"
+                        >
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Executive BI visuals in Power BI &amp; Tableau</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Version control &amp; collaboration with Git &amp; GitHub</span>
+                          </li>
+                          <li class="flex items-start gap-3">
+                            <span class="service-bullet-dot mt-1 text-[10px] text-[#ccff00]"
+                              >&#9632;</span
+                            >
+                            <span>Responsive frontends with HTML5, CSS3 &amp; JavaScript</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="h-7 flex items-center flex-shrink-0 lg:hidden">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-6 h-6 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-row gap-6 w-full lg:w-1/2 justify-between lg:justify-end items-start">
+                <div class="service-panel flex flex-col items-start w-full">
+                  <div class="pt-4 md:pt-6 lg:pt-[56px] flex flex-col gap-6 w-full pr-0 lg:pr-12">
+                    <p
+                      class="service-desc text-base md:text-lg leading-relaxed max-w-lg font-light text-gray-300"
+                    >
+                      I craft clear visual narratives and interactive web interfaces so stakeholders
+                      can explore trends effortlessly.
+                    </p>
+                  </div>
+                </div>
+                <div class="hidden lg:flex flex-shrink-0 h-10 items-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="service-arrow w-10 h-10 text-[#ccff00] transition-all duration-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 12h14M12 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION (SELECTED WORK) -->
+      <section id="project" class="bg-[#050505] w-full text-white pt-10 md:pt-20 pb-24 px-6 md:px-16">
+        <div
+          class="flex flex-col lg:flex-row justify-between items-start w-full z-10 gap-10 lg:gap-0 mb-20 lg:mb-28"
+        >
+          <div class="w-full lg:w-7/12 overflow-visible">
+            <h2
+              class="gsap-reveal-up text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl leading-[0.9] uppercase flex items-center gap-3 whitespace-nowrap"
+            >
+              Selected<span
+                class="font-light italic text-gray-300 lowercase font-serif-italic pr-4 pt-2 md:pt-4"
+                >work</span
+              >
+            </h2>
+          </div>
+
+          <div class="w-full lg:w-4/12 flex flex-col items-start lg:mt-4">
+            <p class="text-gray-300 text-sm md:text-base font-light leading-relaxed mb-8">
+              Data-driven applications, predictive ML systems, and interactive analytics dashboards
+              built to solve real-world problems.
+            </p>
+            <a
+              href="https://github.com/Prabhanjanreddy08"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black font-medium text-xs md:text-sm hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+            >
+              View GitHub
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-3 h-3"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-24 lg:gap-36 w-full">
+          <!-- Project 01 -->
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full group"
+          >
+            <div
+              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm border border-white/10"
+            >
+              <img
+                src="./assets/Projects/Meme.png"
+                alt="Meme Virality Predictor"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                draggable="false"
+              />
+            </div>
+            <div class="w-full lg:w-5/12 flex flex-col items-start">
+              <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
+                >01</span
+              >
+              <h3
+                class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
+              >
+                MEME VIRALITY<br />PREDICTOR
+              </h3>
+              <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                AI-powered app predicting meme virality across platforms using A/B testing,
+                engagement metrics, and real-time insights to optimize content performance.
+              </p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <a
+                  href="https://meme-virality-predictor-ih7xc4ccnbazdvdcwxvjrc.streamlit.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+                >
+                  Live Demo
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-3 h-3"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Meme-Virality-Predictor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
+                >
+                  GitHub
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 02 -->
+          <div
+            class="flex flex-col lg:flex-row-reverse items-center justify-between gap-12 lg:gap-16 w-full group"
+          >
+            <div
+              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm border border-white/10"
+            >
+              <img
+                src="./assets/Projects/ASD.png"
+                alt="Automobile Sales Dashboard"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                draggable="false"
+              />
+            </div>
+            <div class="w-full lg:w-5/12 flex flex-col items-start">
+              <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
+                >02</span
+              >
+              <h3
+                class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
+              >
+                AUTOMOBILE SALES<br />DASHBOARD
+              </h3>
+              <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                Interactive visualization of automobile sales statistics and recession trends,
+                enabling users to explore performance through dynamic charts and filters.
+              </p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <a
+                  href="https://automobile-sales-statistics-dashboard-prabhanjan08.streamlit.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+                >
+                  Live Demo
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-3 h-3"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Automobile-Sales-Statistics-Dashboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
+                >
+                  GitHub
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 03 -->
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full group"
+          >
+            <div
+              class="w-full lg:w-6/12 overflow-hidden relative aspect-[16/10] bg-[#111] rounded-sm border border-white/10"
+            >
+              <img
+                src="./assets/Projects/TrafficPre.png"
+                alt="Traffic Prediction Dashboard"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                draggable="false"
+              />
+            </div>
+            <div class="w-full lg:w-5/12 flex flex-col items-start">
+              <span class="text-[#ccff00] text-xs md:text-sm font-bold tracking-widest uppercase mb-4"
+                >03</span
+              >
+              <h3
+                class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-white leading-[1.1] uppercase mb-6"
+              >
+                TRAFFIC PREDICTION<br />
+                <span class="font-light italic text-gray-300 lowercase font-serif-italic">time</span>
+                SERIES
+              </h3>
+              <p class="text-gray-400 text-sm md:text-base font-light leading-relaxed mb-10">
+                Time series analysis for traffic prediction, covering data preprocessing, visual
+                diagnostics, and forecasting traffic patterns using historical datasets.
+              </p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Traffic-Prediction/blob/main/time_series_notebook_Maggie_Wolff.ipynb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-[#ccff00] bg-[#ccff00] text-black text-xs md:text-sm font-medium hover:bg-[#b3e600] hover:border-[#b3e600] transition-colors inline-flex items-center gap-2"
+                >
+                  View Notebook
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-3 h-3"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/Prabhanjanreddy08/Traffic-Prediction"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cursor-pointer px-6 py-2.5 rounded-full border border-white/30 text-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors inline-flex items-center gap-2"
+                >
+                  GitHub
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & CERTIFICATIONS SECTION -->
+      <section
+        id="education"
+        class="bg-[#050505] border-t border-white/10 text-white py-20 px-6 md:px-16"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <h2
+              class="gsap-reveal-up text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 uppercase leading-none"
+            >
+              Education &amp;
+              <span class="font-light italic text-gray-300 lowercase font-serif-italic"
+                >credentials</span
+              >
+            </h2>
+            <p class="text-gray-400 text-sm max-w-md font-light">
+              Academic foundation in Computer Science (AI) paired with industry certifications in
+              Python, Data Analytics, and Machine Learning.
+            </p>
+          </div>
+
+          <!-- Education Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <div
+              class="bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-[#ccff00]/50 transition-colors"
+            >
+              <img
+                src="./assets/images/educat/colg.jpg"
+                alt="Parul Institute of Engineering and Technology"
+                class="w-full sm:w-44 h-44 sm:h-auto object-cover opacity-90"
+                draggable="false"
+              />
+              <div class="p-6 flex flex-col justify-between">
+                <div>
+                  <span class="text-[#ccff00] text-xs font-bold uppercase tracking-widest"
+                    >2021 – 2025</span
+                  >
+                  <h3 class="text-xl font-bold text-white mt-1">B.Tech (CSE-AI)</h3>
+                  <p class="text-gray-300 text-sm mt-1">
+                    Parul Institute of Engineering &amp; Technology | PU
+                  </p>
+                  <p class="text-gray-500 text-xs mt-1">Vadodara, Gujarat</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-[#ccff00]/50 transition-colors"
+            >
+              <img
+                src="./assets/images/educat/JC.png"
+                alt="Narayana Junior College"
+                class="w-full sm:w-44 h-44 sm:h-auto object-cover opacity-90"
+                draggable="false"
+              />
+              <div class="p-6 flex flex-col justify-between">
+                <div>
+                  <span class="text-[#ccff00] text-xs font-bold uppercase tracking-widest"
+                    >2019 – 2021 | Completed</span
+                  >
+                  <h3 class="text-xl font-bold text-white mt-1">
+                    MPC | Mathematics, Physics &amp; Chemistry
+                  </h3>
+                  <p class="text-gray-300 text-sm mt-1">Narayana Junior College | Intermediate</p>
+                  <p class="text-gray-500 text-xs mt-1">Bhagyalatha Campus, Hyderabad</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications Grid -->
+          <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-[#ccff00] mb-6">
+            Online Accreditation
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a
+              href="./assets/Certificates/Python_Essentials_1.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+            >
+              <div class="aspect-[16/10] bg-[#111] overflow-hidden">
+                <img
+                  src="./assets/Certificates/PE1.png"
+                  alt="Python Essentials 1"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
+                  >Python Essentials 1</span
+                >
+                <span class="text-xs text-gray-400">PDF &nearr;</span>
+              </div>
+            </a>
+
+            <a
+              href="./assets/Certificates/Python_Essentials_2.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+            >
+              <div class="aspect-[16/10] bg-[#111] overflow-hidden">
+                <img
+                  src="./assets/Certificates/PE2.png"
+                  alt="Python Essentials 2"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
+                  >Python Essentials 2</span
+                >
+                <span class="text-xs text-gray-400">PDF &nearr;</span>
+              </div>
+            </a>
+
+            <a
+              href="./assets/Certificates/Coursera ML.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+            >
+              <div class="aspect-[16/10] bg-[#111] overflow-hidden">
+                <img
+                  src="./assets/Certificates/IBM-ML.png"
+                  alt="IBM Machine Learning"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
+                  >IBM Machine Learning</span
+                >
+                <span class="text-xs text-gray-400">PDF &nearr;</span>
+              </div>
+            </a>
+
+            <a
+              href="./assets/Certificates/Coursera GDA.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+            >
+              <div class="aspect-[16/10] bg-[#111] overflow-hidden">
+                <img
+                  src="./assets/Certificates/C-GDA.png"
+                  alt="Google Data Analytics"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
+                  >Google Data Analytics</span
+                >
+                <span class="text-xs text-gray-400">PDF &nearr;</span>
+              </div>
+            </a>
+
+            <a
+              href="./assets/Certificates/Coursera IBM-DA.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+            >
+              <div class="aspect-[16/10] bg-[#111] overflow-hidden">
+                <img
+                  src="./assets/Certificates/C-IBMDA.png"
+                  alt="IBM Data Analytics"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
+                  >IBM Data Analytics</span
+                >
+                <span class="text-xs text-gray-400">PDF &nearr;</span>
+              </div>
+            </a>
+
+            <a
+              href="./assets/Certificates/Coursera DS.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#0b0b0b] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ccff00] transition-colors flex flex-col"
+            >
+              <div class="aspect-[16/10] bg-[#111] overflow-hidden">
+                <img
+                  src="./assets/Certificates/C-IBMDS.png"
+                  alt="IBM Data Science"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-semibold text-sm text-white group-hover:text-[#ccff00]"
+                  >IBM Data Science</span
+                >
+                <span class="text-xs text-gray-400">PDF &nearr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section
+        id="contact"
+        class="relative min-h-screen text-white flex items-center overflow-hidden contact-atmosphere border-t border-white/10"
+      >
+        <div
+          class="w-full max-w-7xl mx-auto px-6 md:px-16 py-20 flex flex-col lg:flex-row gap-16 lg:gap-24 relative z-10"
+        >
+          <!-- Left Info + Profile Headshot (Uploaded Image 3) -->
+          <div class="w-full lg:w-5/12 flex flex-col justify-start">
+            <h2
+              class="text-5xl md:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl mb-10"
+            >
+              Get in touch
+            </h2>
+
+            <!-- Profile Headshot Badge -->
+            <div
+              class="flex items-center gap-4 mb-10 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md w-max max-w-full"
+            >
+              <div class="relative flex-shrink-0">
+                <img
+                  src="./assets/images/profile-headshot.jpg"
+                  alt="Chatla Prabhanjan Reddy headshot"
+                  class="w-16 h-16 rounded-full object-cover object-top ring-2 ring-[#ccff00]"
+                  draggable="false"
+                />
+                <span
+                  class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#ccff00] ring-2 ring-[#050505]"
+                  title="Available for opportunities"
+                ></span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Chatla Prabhanjan Reddy</p>
+                <p class="text-xs text-[#ccff00] tracking-wide">
+                  Open to Data &amp; AI opportunities
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-8">
+              <div>
+                <p class="text-gray-400 text-sm mb-1">Email:</p>
+                <a
+                  href="mailto:prabhanjanreddy08@gmail.com"
+                  class="text-lg md:text-xl tracking-wide hover:text-[#ccff00] transition-colors break-all"
+                  >prabhanjanreddy08@gmail.com</a
+                >
+              </div>
+
+              <div>
+                <p class="text-gray-400 text-sm mb-1">Phone:</p>
+                <a
+                  href="tel:+919392733100"
+                  class="text-lg md:text-xl tracking-wide hover:text-[#ccff00] transition-colors"
+                  >+91 9392733100</a
+                >
+              </div>
+
+              <div class="mt-2 flex flex-col items-start">
+                <p class="text-gray-400 text-sm mb-4">Connect</p>
+                <div class="flex items-center gap-3">
+                  <a
+                    href="https://www.linkedin.com/in/chatla-prabhanjan-reddy-b80821252/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#ccff00] hover:text-black transition-colors"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                      />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://github.com/Prabhanjanreddy08"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#ccff00] hover:text-black transition-colors"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                      />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://x.com/CPrabhanjanRed1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Twitter"
+                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#ccff00] hover:text-black transition-colors"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                      <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/prabhanjan_reddy.08/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#ccff00] hover:text-black transition-colors"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Contact Form -->
+          <div class="w-full lg:w-7/12 flex flex-col lg:pt-4">
+            <form id="contact-form" class="flex flex-col gap-5 w-full" method="POST">
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_subject" value="New contact from portfolio!" />
+
+              <div class="flex flex-col md:flex-row gap-4 w-full">
+                <div class="flex flex-col gap-1.5 w-full md:w-1/2">
+                  <label class="text-xs text-gray-400 font-medium">Your Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your full name"
+                    required
+                    class="w-full bg-[#111] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-[#ccff00]/60 transition-all placeholder:text-gray-600 border border-white/10"
+                  />
+                </div>
+                <div class="flex flex-col gap-1.5 w-full md:w-1/2">
+                  <label class="text-xs text-gray-400 font-medium">Email address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Your email address"
+                    required
+                    class="w-full bg-[#111] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-[#ccff00]/60 transition-all placeholder:text-gray-600 border border-white/10"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-col md:flex-row gap-4 w-full">
+                <div class="flex flex-col gap-1.5 w-full md:w-1/2">
+                  <label class="text-xs text-gray-400 font-medium">Phone</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Your phone number"
+                    class="w-full bg-[#111] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-[#ccff00]/60 transition-all placeholder:text-gray-600 border border-white/10"
+                  />
+                </div>
+                <div class="flex flex-col gap-1.5 w-full md:w-1/2">
+                  <label class="text-xs text-gray-400 font-medium">Subject</label>
+                  <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    class="w-full bg-[#111] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-[#ccff00]/60 transition-all placeholder:text-gray-600 border border-white/10"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5 w-full">
+                <label class="text-xs text-gray-400 font-medium">Message</label>
+                <textarea
+                  name="message"
+                  placeholder="Write something...."
+                  rows="5"
+                  required
+                  class="w-full bg-[#111] text-white text-sm rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-[#ccff00]/60 transition-all placeholder:text-gray-600 border border-white/10 resize-none"
+                ></textarea>
+              </div>
+
+              <div id="form-status" class="hidden"></div>
+
+              <button
+                id="contact-submit-btn"
+                type="submit"
+                class="w-full bg-[#ccff00] text-black text-sm font-semibold rounded-lg py-3.5 hover:bg-[#b3e600] transition-colors mt-2 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span id="contact-submit-label">Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FULL-SCREEN FOOTER -->
+    <footer
+      class="relative bg-black text-white py-12 px-6 md:px-16 min-h-screen flex flex-col justify-between overflow-hidden footer-atmosphere border-t border-white/10"
+    >
+      <div class="relative z-10 flex flex-col flex-1 justify-between">
+        <div class="flex flex-col md:flex-row justify-between items-start mb-8 gap-10">
+          <div class="flex flex-col gap-6 w-full md:w-auto">
+            <div>
+              <p class="text-gray-400 text-sm mb-2">Connect with me</p>
+              <a
+                href="mailto:prabhanjanreddy08@gmail.com"
+                class="text-xl md:text-4xl lg:text-5xl font-medium hover:text-[#ccff00] transition-colors break-all"
+                >prabhanjanreddy08@gmail.com</a
+              >
+            </div>
+            <div class="flex flex-wrap gap-6 text-sm text-gray-300 mt-4">
+              <a href="#home" class="hover:text-[#ccff00] transition-colors">Home</a>
+              <a href="#about" class="hover:text-[#ccff00] transition-colors">About</a>
+              <a href="#service" class="hover:text-[#ccff00] transition-colors">Services</a>
+              <a href="#project" class="hover:text-[#ccff00] transition-colors">Projects</a>
+              <a href="#education" class="hover:text-[#ccff00] transition-colors">Education</a>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col items-start md:items-end text-left md:text-right w-full md:w-auto mt-4 md:mt-0"
+          >
+            <h3 class="text-lg md:text-2xl font-medium mb-2">Let's build something</h3>
+            <p class="text-gray-400 text-sm mb-6 max-w-xs">
+              Open for data analytics, machine learning, and data engineering roles &amp;
+              collaborations.
+            </p>
+            <a
+              href="#contact"
+              class="bg-[#ccff00] text-black px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#b3e600] transition-colors"
+              >Get in touch</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="flex flex-wrap justify-between items-center py-6 border-t border-white/10 mb-4 text-sm md:text-lg font-medium gap-4"
+        >
+          <a
+            href="https://www.linkedin.com/in/chatla-prabhanjan-reddy-b80821252/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[#ccff00] transition-colors"
+            >LinkedIn</a
+          >
+          <a
+            href="https://github.com/Prabhanjanreddy08"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[#ccff00] transition-colors"
+            >GitHub</a
+          >
+          <a
+            href="https://x.com/CPrabhanjanRed1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[#ccff00] transition-colors"
+            >Twitter / X</a
+          >
+          <a
+            href="https://www.instagram.com/prabhanjan_reddy.08/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[#ccff00] transition-colors"
+            >Instagram</a
+          >
+        </div>
+
+        <div class="w-full text-center flex-1 flex items-center justify-center min-h-0 py-6">
+          <h2 class="text-[11vw] font-black leading-none tracking-tighter uppercase select-none">
+            PRABHANJAN
+          </h2>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 mt-auto pt-6"
+        >
+          <p>&copy; <span id="footer-year"></span> Chatla Prabhanjan Reddy. All Rights Reserved.</p>
+          <div class="flex gap-6 mt-4 md:mt-0">
+            <a
+              href="./assets/Certificates/Prabhanjan Reddy.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors"
+              >Resume PDF</a
+            >
+            <a href="#home" class="hover:text-white transition-colors">Back to top</a>
           </div>
         </div>
       </div>
-    </div>
+    </footer>
 
-    <div class="box tilt">
-      <img draggable="false" src="./assets/Projects/ASD.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Automobile Sales Dashboard</h3>
-        </div>
-        <div class="desc">
-          <p>Automobile Sales Statistics Dashboard offers an interactive visualization of automobile sales trends. It enables users to explore data through dynamic charts and filters</p>
-          <div class="btns">
-            <a href="https://automobile-sales-statistics-dashboard-prabhanjan08.streamlit.app/" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/Prabhanjanreddy08/Automobile-Sales-Statistics-Dashboard" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="box tilt">
-      <img draggable="false" src="./assets/Projects/TrafficPre.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Traffic Prediction Dashboard</h3>
-        </div>
-        <div class="desc">
-          <p>Projects focuses on time series analysis for traffic prediction. Includes data preprocessing, visualization, and techniques to forecast traffic patterns using historical data</p>
-          <div class="btns">
-            <a href="https://github.com/Prabhanjanreddy08/Traffic-Prediction/blob/main/time_series_notebook_Maggie_Wolff.ipynb" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/Prabhanjanreddy08/Traffic-Prediction" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--<div class="box tilt">
-      <img draggable="false" src="./assets/Projects/Meme.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Meme Virality Predictor</h3>
-        </div>
-        <div class="desc">
-          <p>AI-powered app predicts meme virality across platforms using A/B testing, engagement metrics, and real-time insights to optimize content performance.</p>
-          <div class="btns">
-            <a href="https://meme-virality-predictor-ih7xc4ccnbazdvdcwxvjrc.streamlit.app/" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/Prabhanjanreddy08/Meme-Virality-Predictor" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="box tilt">
-      <img draggable="false" src="./assets/Projects/Meme.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Meme Virality Predictor</h3>
-        </div>
-        <div class="desc">
-          <p>AI-powered app predicts meme virality across platforms using A/B testing, engagement metrics, and real-time insights to optimize content performance.</p>
-          <div class="btns">
-            <a href="https://meme-virality-predictor-ih7xc4ccnbazdvdcwxvjrc.streamlit.app/" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/Prabhanjanreddy08/Meme-Virality-Predictor" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="box tilt">
-      <img draggable="false" src="./assets/Projects/Meme.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Meme Virality Predictor</h3>
-        </div>
-        <div class="desc">
-          <p>AI-powered app predicts meme virality across platforms using A/B testing, engagement metrics, and real-time insights to optimize content performance.</p>
-          <div class="btns">
-            <a href="https://meme-virality-predictor-ih7xc4ccnbazdvdcwxvjrc.streamlit.app/" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/Prabhanjanreddy08/Meme-Virality-Predictor" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>-->
-
-</div>
-
-</section>
-<!-- work project section ends -->
-
-<!-- experience section starts -->
- <!--
-<section class="experience" id="experience">
-
-  <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
-
-  <div class="timeline">
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>Self Employed</h2>
-        </div>
-        <div class="desc">
-            <h3>Full Stack Developer</h3>
-            <p>Oct 2021 - present</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>Mapstreak Flyseas</h2>
-        </div>
-        <div class="desc">
-            <h3>Web Developer | Internship</h3>
-            <p>June 2021 - Dec 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>The Spark Foundation</h2>
-        </div>
-        <div class="desc">
-            <h3>Website Developer | Internship</h3>
-            <p>May 2021 - June 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>The Spark Foundation</h2>
-        </div>
-        <div class="desc">
-            <h3>Mobile Application Developer | Internship</h3>
-            <p>April 2021 - May 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>Frshr Technologies</h2>
-        </div>
-        <div class="desc">
-            <h3>Wordpress Developer | Internship</h3>
-            <p>April 2021 - April 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>WonderingBlog</h2>
-        </div>
-        <div class="desc">
-            <h3>Web Development & SEO | Internship</h3>
-            <p>March 2021 - April 2021</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="morebtn">
-    <a href="/experience" class="btn"><span>View All</span>
-      <i class="fas fa-arrow-right"></i>
-  </a>
-  </div>
-
-</div>
-
-</section> -->
-<!-- experience section ends --> 
- 
-<!-- contact section starts -->
-<section class="contact" id="contact">
-  
-  <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
-
-  <div class="container">
-    <div class="content">
-      <div class="image-box">
-        <img draggable="false" src="./assets/images/loader.gif" alt="">
-      </div>
-      <form id="contact-form" method="POST">
-        <input type="hidden" name="_next" value="">
-      
-      <div class="form-group">
-        <div class="field">
-          <input type="text" name="name" placeholder="Name" required>
-          <i class='fas fa-user'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="email" placeholder="Email" required>
-          <i class='fas fa-envelope'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="phone" placeholder="Phone">
-          <i class='fas fa-phone-alt'></i>
-        </div>
-        <div class="message">
-         <textarea placeholder="Message" name="message" required></textarea>
-         <i class="fas fa-comment-dots"></i>
-        </div>
-      </div>
-        <!-- Hidden fields for FormSubmit -->
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_subject" value="New contact from portfolio!">
-        <input type="hidden" name="_url" value="https://formsubmit.co/ajax/prabhanjanreddy08@gmail.com">
-
-      <div class="button-area">
-        <button type="submit">
-          Submit <i class="fa fa-paper-plane"></i></button>
-      </div>
-    </form>
-    </div>
-  </div>
-</section>
-<!-- contact section ends -->
-
-
-<!-- footer section starts -->
-<section class="footer">
-
-  <div class="box-container">
-
-      <div class="box">
-          <h3>Prabhanjan Portfolio</h3>
-          <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Connect with me over live chat!</p>
-      </div>
-
-      <div class="box">
-          <h3>quick links</h3>
-          <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
-          <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
-          <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
-          <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
-          <a href="#work"><i class="fas fa-chevron-circle-right"></i> Projects</a>
-          <!--<a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>-->
-      </div>
-
-      <div class="box">
-          <h3>contact info</h3>
-          <p> <i class="fas fa-phone"></i>+91 9392733100 </p>
-          <p> <i class="fas fa-envelope"></i>prabhanjanreddy08@gmail.com</p>
-          <p> <i class="fas fa-map-marked-alt"></i>Hyderabad,Telangana, India-501203</p>
-          <div class="share">
-            <ul class="social-icons">
-              <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/chatla-prabhanjan-reddy-b80821252/" target="_blank"><i class="fab fa-linkedin"></i></a></li> 
-              <li><a class="github" aria-label="GitHub" href="https://github.com/Prabhanjanreddy08" target="_blank"><i class="fab fa-github"></i></a></li>
-              <li><a class="twitter" aria-label="Twitter" href="https://x.com/CPrabhanjanRed1" target="_blank"><i class="fab fa-twitter"></i></a></li>
-              <li><a class="mail" href="mailto:prabhanjanreddy08@gmail.com"  aria-label="Mail" target="_blank"><i class="fas fa-envelope"></i></a></li>
-            </ul>
-          </div>
-      </div>
-  </div>
-  <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a href="https://www.linkedin.com/in/chatla-prabhanjan-reddy-b80821252/"> Chatla Prabhanjan Reddy </a></h1>
-
-</section>
-<!-- footer section ends -->
-
-<!-- scroll top btn -->
-<a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
-<!-- scroll back to top -->
-
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- typed.js cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js" integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- particle.js links -->
-<script src="./assets/js/particles.min.js"></script>
-<script src="./assets/js/app.js"></script>
-
-<!-- vanilla tilt.js links -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-
-
-<script src="./assets/js/script.js"></script>
-
-</body>
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="./assets/js/script.js"></script>
+  </body>
 </html>
